@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DPJ Group of Companies">
+<meta property="og:title" content="Group Overview | DPJ Group of Companies">
+<meta property="og:description" content="DPJ Group structure: parent company, four subsidiaries and the leadership hierarchy.">
+<title>Group Overview | DPJ Group of Companies</title>
+<meta name="description" content="DPJ Group structure: parent company, four subsidiaries and the leadership hierarchy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+</head>
+<body data-page="about/group-overview" data-nav="over">
+<header id="site-nav"></header>
+<main>
+  <section class="page-hero on-dark"><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>About Us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Group Overview</span></nav>
+    <p class="eyebrow">About us</p>
+    <h1>Group Overview</h1>
+    <p class="lead">One parent company, four specialist subsidiaries, and the people who lead them.</p>
+  </div></section>
+
+  <section class="section"><div class="container split">
+    <div><p class="eyebrow" data-reveal>The group</p><h2 data-reveal style="--i:1">How the group is organised</h2></div>
+    <div><p class="lead" data-reveal>DPJ Group of Companies brings together four companies under one parent company. Each has its own management and equipment, and they share a head office, finance and HR. <span class="todo">to confirm</span></p></div>
+  </div></section>
+
+  <!-- Parent & subsidiary hierarchy -->
+  <section class="section section--subtle"><div class="container">
+    <div class="section-head"><div><p class="eyebrow" data-reveal>Structure</p><h2 data-reveal style="--i:1">Parent & subsidiaries</h2></div></div>
+    <div class="org" id="orgCompanies"></div>
+  </div></section>
+
+  <!-- Member hierarchy -->
+  <section class="section"><div class="container">
+    <div class="section-head"><div><p class="eyebrow" data-reveal>Leadership</p><h2 data-reveal style="--i:1">Member hierarchy</h2></div><a class="btn btn--outline" href="board-of-directors.html">Full board of directors</a></div>
+    <div class="org" id="orgPeople"></div>
+  </div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/site.js?v=9"></script>
+<script>
+const D = DPJ, { icon, ph } = UI;
+document.getElementById("orgCompanies").innerHTML = `
+  <div class="org__node org__node--root" data-reveal><span class="sub-dot" style="background:var(--color-accent);color:var(--ink-900)"><b style="font:800 13px/1 var(--font-display)">DPJ</b></span><div><b>DPJ Group of Companies</b><small>Parent company · head office</small></div></div>
+  <div class="org__stem"></div>
+  <div class="org__row">${D.subsidiaries.map((s, i) => `<a class="org__node" href="${s.slug}.html" data-reveal style="--i:${i}"><span class="sub-dot" style="background:var(--sub-${s.slug})">${icon(s.icon)}</span><div><b>${s.name}</b><small>${s.line}</small></div></a>`).join("")}</div>`;
+const person = (r, i, t = "ink") => `<div class="org__person" data-reveal style="--i:${i}">${ph("", t)}<b>Full name</b><span>${r}</span></div>`;
+document.getElementById("orgPeople").innerHTML = `
+  <div style="width:min(280px,100%)">${person("Chairman", 0)}</div>
+  <div class="org__stem"></div>
+  <div style="width:min(280px,100%)">${person("Managing Director", 1, "steel")}</div>
+  <div class="org__stem"></div>
+  <div class="org__row">${D.subsidiaries.map((s, i) => person(`${s.short} Director`, i, s.tone)).join("")}</div>
+  <div class="org__stem" style="margin-top:0"></div>
+  <div class="org__row org__row--3">${["Finance Director", "Business Development Director", "Head of HR & Admin"].map((r, i) => person(r, i, "sand")).join("")}</div>`;
+UI.observe();
+</script>
+</body>
+</html>

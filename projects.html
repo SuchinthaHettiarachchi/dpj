@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DPJ Group of Companies">
+<meta property="og:title" content="Projects | DPJ Group of Companies">
+<meta property="og:description" content="Construction, piling, transport and steel projects delivered by DPJ Group across Sri Lanka.">
+<title>Projects | DPJ Group of Companies</title>
+<meta name="description" content="Construction, piling, transport and steel projects delivered by DPJ Group across Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+</head>
+<body data-page="projects/projects" data-nav="over">
+<header id="site-nav"></header>
+<main>
+  <section class="page-hero on-dark">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Projects</span></nav>
+      <p class="eyebrow">Our portfolio</p>
+      <h1>Our projects</h1>
+      <p class="lead">Completed and ongoing work by DPJ Construction, Piling, Transport and Steel.</p>
+    </div>
+  </section>
+
+  <div class="filterbar"><div class="container">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter projects by subsidiary"></div>
+    <p class="result-count" aria-live="polite">Showing <b id="count">0</b> projects</p>
+  </div></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="pgrid pgrid--featured" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg></div>
+        <h4>No projects in this category yet</h4>
+        <p>We're adding new work regularly. Try another subsidiary or view all projects.</p>
+        <button class="btn btn--dark" id="showAll">View all projects</button>
+      </div>
+      <div class="load-more" id="more">
+        <div class="load-more__bar"><span id="moreBar"></span></div>
+        <small id="moreTxt"></small>
+        <button class="btn btn--outline" id="moreBtn">Load more projects <span class="spinner"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container"><div class="cta-band">
+      <div><h2>Planning something similar?</h2><p class="lead">Tell us about your project and the right DPJ company will get back to you.</p></div>
+      <div class="actions"><a class="btn btn--dark btn--lg" href="contact.html">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/site.js?v=9"></script>
+<script>
+/* Design states via URL: ?category=piling · ?state=loading · ?state=empty */
+const D = DPJ, Q = new URLSearchParams(location.search);
+const grid = document.getElementById("grid"), empty = document.getElementById("empty");
+const cats = [["all", "All"], ...D.subsidiaries.map(s => [s.slug, s.short])];
+const counts = k => k === "all" ? D.projects.length : D.projects.filter(p => p.sub === k).length;
+document.getElementById("chips").innerHTML = cats.map(([k, l]) => `<button class="chip" data-value="${k}" aria-pressed="false">${l}<span class="count">${Q.get("state") === "empty" && k === "steel" ? 0 : counts(k)}</span></button>`).join("");
+
+if (Q.get("state") === "loading") {
+  grid.innerHTML = Array.from({ length: 6 }, () => `<div><div class="skeleton" style="aspect-ratio:4/3;border-radius:16px 16px 0 0"></div><div style="padding:20px;border:1px solid var(--color-border);border-top:0;border-radius:0 0 16px 16px;background:#fff;display:grid;gap:12px"><div class="skeleton" style="height:24px;width:40%"></div><div class="skeleton" style="height:28px"></div><div class="skeleton" style="height:28px;width:70%"></div></div></div>`).join("");
+  grid.classList.remove("pgrid--featured");
+} else {
+  grid.innerHTML = D.projects.map(UI.projectCard).join("");
+}
+const cards = [...grid.querySelectorAll(".pcard")];
+function filter(k) {
+  const url = new URL(location); k === "all" ? url.searchParams.delete("category") : url.searchParams.set("category", k); history.replaceState(null, "", url);
+  const show = c => (k === "all" || c.dataset.sub === k) && !(Q.get("state") === "empty" && k === "steel");
+  cards.forEach(c => c.classList.add("is-out"));
+  setTimeout(() => {
+    let n = 0;
+    cards.forEach(c => { const on = show(c); c.classList.toggle("is-hidden", !on); if (on) n++; });
+    grid.classList.toggle("pgrid--featured", k === "all");
+    empty.hidden = n !== 0; document.getElementById("more").hidden = n === 0;
+    document.getElementById("count").textContent = n;
+    document.getElementById("moreBar").style.width = "100%";
+    document.getElementById("moreTxt").textContent = `You've viewed ${n} of ${n} projects`;
+    requestAnimationFrame(() => cards.forEach(c => !c.classList.contains("is-hidden") && c.classList.remove("is-out")));
+    UI.observe(grid);
+  }, 220);
+}
+const pick = UI.chips(document.getElementById("chips"), filter);
+const start = cats.some(c => c[0] === Q.get("category")) ? Q.get("category") : "all";
+pick(document.querySelector(`.chip[data-value="${start}"]`), true); filter(start);
+document.getElementById("showAll").onclick = () => pick(document.querySelector('.chip[data-value="all"]'));
+document.getElementById("moreBtn").onclick = e => { e.currentTarget.classList.add("is-loading"); setTimeout(() => e.currentTarget.classList.remove("is-loading"), 1200); };
+</script>
+</body>
+</html>

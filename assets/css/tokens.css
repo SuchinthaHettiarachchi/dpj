@@ -1,0 +1,138 @@
+/* =========================================================
+   DPJ Group – Design tokens (Palette A "Industrial Gold")
+   Single source of truth. Mirrors Figma variables 1:1.
+   Brand yellow/black are placeholders until sampled from
+   DPJ's original logo file  [to confirm]
+   ========================================================= */
+:root {
+  /* ---------- Primitives ---------- */
+  --yellow-50:  #FFF9E6;
+  --yellow-100: #FFF1C2;
+  --yellow-300: #FFD45C;
+  --yellow-500: #F5B800; /* Brand Yellow [to confirm from logo] */
+  --yellow-600: #D9A200;
+
+  --ink-950: #0B0B0B;
+  --ink-900: #141414;    /* Ink [to confirm from logo] */
+  --ink-800: #1F1F1F;
+  --ink-700: #2A2A2A;
+
+  --warm-50:  #FAF8F3;   /* page background */
+  --sand-100: #F1EEE8;
+  --sand-200: #E3DED4;
+  --sand-500: #8A857C;   /* decorative only – not for text */
+  --sand-600: #6B665E;   /* muted text 5.4:1 on warm-50 */
+  --sand-700: #55524E;
+
+  --steel-50:  #EEF3F8;
+  --steel-100: #E3ECF4;
+  --steel-600: #2C5F8A;  /* secondary 6.4:1 */
+  --steel-700: #234C6E;
+
+  --terra-100: #F7E3DD;
+  --terra-600: #C8553D;  /* tertiary – tags / UI only (4.1:1) */
+
+  --green-600: #1E7A46;  /* success 5.0:1 */
+  --amber-700: #9A5B00;  /* warning 5.1:1 */
+  --red-700:   #B3261E;  /* error 6.2:1 */
+
+  --white: #FFFFFF;
+
+  /* ---------- Semantic colour roles ---------- */
+  --color-bg:            var(--warm-50);
+  --color-bg-subtle:     var(--sand-100);
+  --color-surface:       var(--white);
+  --color-bg-inverse:    var(--ink-900);
+  --color-border:        var(--sand-200);
+  --color-border-strong: #CFC8BB;
+
+  --color-text:          rgba(20, 20, 20, .88); /* ink @ 88% */
+  --color-heading:       var(--ink-900);
+  --color-text-muted:    var(--sand-600);
+  --color-text-inverse:  var(--warm-50);
+  --color-text-inverse-muted: rgba(250, 248, 243, .68);
+
+  --color-accent:        var(--yellow-500);
+  --color-accent-hover:  var(--yellow-300);
+  --color-accent-press:  var(--yellow-600);
+  --color-on-accent:     var(--ink-900); /* text on yellow is ALWAYS ink */
+
+  --color-link:          var(--steel-600);
+  --color-link-hover:    var(--steel-700);
+  --color-secondary:     var(--steel-600);
+  --color-tertiary:      var(--terra-600);
+
+  --color-success: var(--green-600);
+  --color-warning: var(--amber-700);
+  --color-error:   var(--red-700);
+
+  /* Subsidiary tags (soft tints, ink text) */
+  --sub-construction: var(--yellow-100);
+  --sub-piling:       var(--steel-100);
+  --sub-transport:    var(--terra-100);
+  --sub-steel:        #E6E3DC;
+
+  --focus-ring: 0 0 0 3px var(--warm-50), 0 0 0 5px var(--steel-600);
+
+  /* ---------- Typography ---------- */
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* fluid sizes: 390px -> 1440px */
+  --fs-h1:   clamp(40px, calc(40px + 24 * ((100vw - 390px) / 1050)), 64px);
+  --fs-h2:   clamp(32px, calc(32px + 16 * ((100vw - 390px) / 1050)), 48px);
+  --fs-h3:   clamp(24px, calc(24px + 8 * ((100vw - 390px) / 1050)), 32px);
+  --fs-h4:   clamp(20px, calc(20px + 4 * ((100vw - 390px) / 1050)), 24px);
+  --fs-h5:   clamp(18px, calc(18px + 2 * ((100vw - 390px) / 1050)), 20px);
+  --fs-h6:   16px;
+  --fs-eyebrow: clamp(12px, calc(12px + 1 * ((100vw - 390px) / 1050)), 13px);
+  --fs-p:    clamp(16px, calc(16px + 2 * ((100vw - 390px) / 1050)), 18px);
+  --fs-lead: clamp(18px, calc(18px + 4 * ((100vw - 390px) / 1050)), 22px);
+  --fs-quote: clamp(22px, calc(22px + 6 * ((100vw - 390px) / 1050)), 28px);
+  --fs-button: clamp(15px, calc(15px + 1 * ((100vw - 390px) / 1050)), 16px);
+  --fs-nav:  15px;
+  --fs-label: 14px;
+  --fs-input: 16px; /* never below 16 – stops iOS zoom */
+  --fs-small: clamp(13px, calc(13px + 1 * ((100vw - 390px) / 1050)), 14px);
+  --fs-date: clamp(12px, calc(12px + 1 * ((100vw - 390px) / 1050)), 13px);
+  --fs-stat: clamp(48px, calc(48px + 24 * ((100vw - 390px) / 1050)), 72px);
+  --fs-table: clamp(14px, calc(14px + 1 * ((100vw - 390px) / 1050)), 15px);
+  --fs-footer: 14px;
+
+  /* ---------- Spacing scale (only these) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* ---------- Grid ---------- */
+  --container: 1280px;
+  --margin: 80px;  /* desktop 1440 */
+  --gutter: 24px;
+  --section-y: 112px; /* 96–128 desktop */
+
+  /* ---------- Radius ---------- */
+  --r-sm: 4px;   /* inputs, tags */
+  --r-md: 8px;   /* buttons */
+  --r-lg: 16px;  /* cards, images */
+  --r-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-sm: 0 1px 2px rgba(20,20,20,.06), 0 1px 1px rgba(20,20,20,.04);
+  --shadow-md: 0 8px 24px -8px rgba(20,20,20,.18);
+  --shadow-lg: 0 24px 48px -16px rgba(20,20,20,.28);
+
+  /* ---------- Motion (one easing site-wide) ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;   /* buttons 150–200 */
+  --t-med: 250ms;    /* nav, cards */
+  --t-slow: 350ms;   /* filters, drawer */
+  --t-reveal: 500ms;
+
+  --nav-h: 80px;
+}
+
+@media (max-width: 1023px) {
+  :root { --margin: 40px; --gutter: 20px; --section-y: 96px; --nav-h: 72px; }
+}
+@media (max-width: 639px) {
+  :root { --margin: 20px; --gutter: 16px; --section-y: 64px; --nav-h: 64px; --fs-nav: 17px; }
+}

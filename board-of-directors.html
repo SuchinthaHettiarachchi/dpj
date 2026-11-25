@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DPJ Group of Companies">
+<meta property="og:title" content="Board of Directors | DPJ Group of Companies">
+<meta property="og:description" content="Group leadership and the leadership teams of DPJ Construction, Piling, Transport and Steel.">
+<title>Board of Directors | DPJ Group of Companies</title>
+<meta name="description" content="Group leadership and the leadership teams of DPJ Construction, Piling, Transport and Steel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+</head>
+<body data-page="about/board-of-directors" data-nav="over">
+<header id="site-nav"></header>
+<main>
+  <section class="page-hero on-dark"><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>About Us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Board of Directors</span></nav>
+    <p class="eyebrow">About us</p>
+    <h1>Board of Directors</h1>
+    <p class="lead">The directors and managers of DPJ Group and its four companies.</p>
+  </div></section>
+
+  <nav class="anchor-nav" aria-label="Leadership sections"><div class="container"><div class="chips" id="chips"></div></div></nav>
+
+  <section class="section"><div class="container" id="groups"></div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/site.js?v=9"></script>
+<script>
+const D = DPJ, { icon } = UI;
+const groups = [["general", "General leadership", "Group board", "users"], ...D.subsidiaries.map(s => [s.slug, `${s.short} leadership`, s.name, s.icon])];
+const id = k => k === "general" ? "general-leadership" : `${k}-leadership`;
+document.getElementById("chips").innerHTML = groups.map(([k, l]) => `<button class="chip" data-value="${k}" aria-pressed="false">${l.replace(" leadership", "")}</button>`).join("");
+document.getElementById("groups").innerHTML = groups.map(([k, l, sub, ic]) => `
+  <section class="leader-group" id="${id(k)}" aria-labelledby="h-${k}">
+    <div class="leader-group__head"><span class="sub-dot">${icon(ic)}</span><div><p class="eyebrow" style="margin:0 0 4px">${sub}</p><h2 id="h-${k}" style="font-size:var(--fs-h3)">${l}</h2></div>
+    ${k !== "general" ? `<a class="link-arrow" style="margin-left:auto" href="${k}.html"><span>Visit ${sub}</span>${icon("arrow")}</a>` : ""}</div>
+    <div class="grid grid-4">${D.directors[k].map((d, i) => UI.dirCard(d, i, k === "general" ? "" : k)).join("")}</div>
+  </section>`).join("");
+const pick = UI.chips(document.getElementById("chips"), k => document.getElementById(id(k)).scrollIntoView({ behavior: "smooth" }));
+const fromHash = (location.hash || "").replace("#", "").replace("-leadership", "");
+pick(document.querySelector(`.chip[data-value="${groups.some(g => g[0] === fromHash) ? fromHash : "general"}"]`), true);
+if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50);
+// scroll-spy
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pick(document.querySelector(`.chip[data-value="${e.target.id.replace("-leadership", "")}"]`), true); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".leader-group").forEach(g => spy.observe(g));
+UI.observe();
+</script>
+</body>
+</html>

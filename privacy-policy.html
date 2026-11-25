@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DPJ Group of Companies">
+<meta property="og:title" content="Privacy Policy | DPJ Group of Companies">
+<meta property="og:description" content="How DPJ Group collects, uses and protects your personal information.">
+<title>Privacy Policy | DPJ Group of Companies</title>
+<meta name="description" content="How DPJ Group collects, uses and protects your personal information.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+</head>
+<body data-page="legal/privacy-policy" data-nav="over">
+<header id="site-nav"></header>
+<main>
+  <section class="page-hero on-dark"><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Privacy Policy</span></nav>
+    <h1>Privacy Policy</h1>
+    <p class="lead">Last updated: <time datetime="2026-11-22" style="color:inherit;font-size:inherit;letter-spacing:0;text-transform:none">22 November 2026</time></p>
+  </div></section>
+
+  <section class="section"><div class="container legal">
+    <nav class="toc" aria-label="On this page"><h6>On this page</h6><ol id="toc"></ol></nav>
+    <div class="article" style="margin:0">
+      <div class="alert" style="color:var(--amber-700);background:var(--yellow-50);border-color:var(--yellow-100);margin-bottom:40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg><div><strong>Draft structure</strong><p>Final policy text will be supplied and approved by DPJ Group.</p></div></div>
+      <div id="sections"></div>
+    </div>
+  </div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js?v=9"></script>
+<script src="assets/js/site.js?v=9"></script>
+<script>
+const S = [
+  ["Who we are", "DPJ Group of Companies and its subsidiaries (DPJ Construction, DPJ Piling, DPJ Transport and DPJ Steel) are responsible for the personal information collected through this website."],
+  ["Information we collect", "When you use our contact form we collect your name, email address, phone number, company (optional), enquiry type and message. We also collect basic technical information such as your browser type and pages visited."],
+  ["How we use your information", "We use your details only to respond to your enquiry, route it to the right team, and improve our website. We do not sell your information."],
+  ["Cookies and analytics", "We use essential cookies to run the website and analytics cookies, with your consent, to understand how visitors use it."],
+  ["Sharing your information", "Your information is shared only with DPJ Group staff who need it to respond, and with trusted service providers who host our website and send our emails."],
+  ["How long we keep it", "Enquiries are kept for up to 24 months, unless a longer period is required by law."],
+  ["Your rights", "You can ask to see, correct or delete the personal information we hold about you at any time."],
+  ["Security", "We protect your information with encryption in transit, access controls and regular backups."],
+  ["Contact us", "For any privacy questions, email info@dpjgroup.lk or write to our head office."]];
+const id = t => t.toLowerCase().replace(/[^a-z]+/g, "-");
+document.getElementById("toc").innerHTML = S.map(([t], i) => `<li><a href="#${id(t)}">${i + 1}. ${t}</a></li>`).join("");
+document.getElementById("sections").innerHTML = S.map(([t, p], i) => `<section id="${id(t)}"><h3>${i + 1}. ${t}</h3><p>${p}</p><p>Additional detail for this section will follow the policy approved by DPJ Group's legal advisers. <span class="todo">to confirm</span></p></section>`).join("");
+const links = [...document.querySelectorAll(".toc a")];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("is-active", a.hash === "#" + e.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll(".legal section").forEach(s => spy.observe(s)); links[0].classList.add("is-active");
+</script>
+</body>
+</html>
