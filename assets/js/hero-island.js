@@ -21,7 +21,8 @@
   const W = 558, H = 1000;
   const INNER = [300, 640];          // a point deep inside the island (wide southern hills)
   const CENTRE = [W / 2, H / 2];
-  const FILL = "#F5B800", LINE = "#141414";
+  const css = getComputedStyle(document.documentElement);
+  const FILL = css.getPropertyValue("--island").trim() || "#F5B800", LINE = "#111111";
 
   const ctx = canvas.getContext("2d");
   const copy = hero.querySelector(".hero__content");

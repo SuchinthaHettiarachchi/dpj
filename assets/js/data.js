@@ -16,7 +16,8 @@ window.DPJ = {
       partnerships: "partnerships@dpjgroup.lk",
       careers: "careers@dpjgroup.lk"
     },
-    whatsapp: "94770000000"
+    whatsapp: "94770000000",
+    map: "Colombo, Sri Lanka" /* head office pin [to confirm] */
   },
 
   subsidiaries: [

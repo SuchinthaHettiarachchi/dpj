@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#141414">
-<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg?v=17" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DPJ Group of Companies">
 <meta property="og:title" content="DPJ Group of Companies | Construction, Piling, Transport & Steel">
@@ -13,8 +13,9 @@
 <title>DPJ Group of Companies | Construction, Piling, Transport & Steel</title>
 <meta name="description" content="DPJ Group of Companies is a family-run Sri Lankan group made up of DPJ Construction, DPJ Piling, DPJ Transport and DPJ Steel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.palette=new URLSearchParams(location.search).get("palette")||localStorage.getItem("dpj-palette")||"navy"}catch(e){document.documentElement.dataset.palette="navy"}</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=17"><link rel="stylesheet" href="assets/css/base.css?v=17"><link rel="stylesheet" href="assets/css/components.css?v=17"><link rel="stylesheet" href="assets/css/layout.css?v=17"><link rel="stylesheet" href="assets/css/pages.css?v=17"><link rel="stylesheet" href="assets/css/theme.css?v=17">
 </head>
 <body data-page="home/" data-nav="over">
 <header id="site-nav"></header>
@@ -84,7 +85,7 @@
   <div class="container">
     <div class="section-head"><div><p class="eyebrow" data-reveal>Capabilities</p><h2 data-reveal style="--i:1">What we build, and who we build for</h2></div>
       <a class="btn btn--outline" href="group-overview.html" data-reveal>Group overview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="caps" id="caps"></div>
+    <ul class="capx" id="caps"></ul>
   </div>
 </section>
 
@@ -126,20 +127,12 @@
 </section>
 
 <!-- 9. CALL TO ACTION -->
-<section class="cta-photo on-dark">
-  <div class="ph"><span class="ph-label">Crane at sunset · banner</span></div>
-  <div class="container" data-reveal>
-    <h2>Talk to us about your project</h2>
-    <p>Talk to our team about construction, piling, transport or steel, or about investing and partnering with DPJ Group.</p>
-    <div class="actions"><a class="btn btn--lg" href="contact.html">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--outline btn--lg" href="projects.html">See our work</a></div>
-  </div>
-</section>
 </main>
 
-<footer id="site-footer"></footer>
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/site.js?v=9"></script>
-<script src="assets/js/hero-island.js?v=9" defer></script>
+<footer id="site-footer" data-cta-title="Talk to us about your project" data-cta-text="Talk to our team about construction, piling, transport or steel, or about investing and partnering with DPJ Group." data-cta-primary="Contact us|contact.html" data-cta-secondary="See our work|projects.html"></footer>
+<script src="assets/js/data.js?v=17"></script>
+<script src="assets/js/site.js?v=17"></script>
+<script src="assets/js/hero-island.js?v=17" defer></script>
 <script>
 const { icon, ph, subOf } = UI, D = DPJ;
 
@@ -152,7 +145,7 @@ const slides = [
 ];
 const hero = document.getElementById("hero"), media = document.getElementById("heroMedia"), tabs = document.getElementById("heroTabs");
 media.innerHTML = slides.map((s, i) => ph(`Hero video / photo · slide ${i + 1}`, s.tone).replace('class="ph"', 'class="ph" data-i="' + i + '"')).join("");
-tabs.innerHTML = slides.map((s, i) => `<button class="hero__tab" role="tab" aria-selected="false" data-i="${i}"><b>${s.tab}</b></button>`).join("");
+tabs.innerHTML = slides.map((s, i) => `<button class="hero__tab" role="tab" aria-selected="false" data-i="${i}"><b>${icon(["sitemap","building","piling","truck"][i] || "spark")}${s.tab}</b></button>`).join("");
 let cur = 0, timer;
 function go(n) {
   cur = (n + slides.length) % slides.length; const s = slides[cur];
@@ -169,11 +162,11 @@ tabs.addEventListener("click", e => { const b = e.target.closest(".hero__tab"); 
 go(0);
 
 /* Subsidiaries */
-document.getElementById("subsGrid").innerHTML = D.subsidiaries.map((s, i) => `<a class="scard" href="${s.slug}.html" data-reveal style="--i:${i}">${ph(s.short + " · photo", s.tone)}<span class="scard__icon">${icon(s.icon)}</span><div class="scard__body"><h3>${s.short}</h3><p>${s.line}</p><span class="link-arrow"><span>Explore ${s.short}</span>${icon("arrow")}</span></div></a>`).join("");
+document.getElementById("subsGrid").innerHTML = D.subsidiaries.map((s, i) => `<a class="scard" href="${s.slug}.html" data-reveal style="--i:${i}">${ph(s.short + " · photo", s.tone)}<div class="scard__body"><h3 class="ttl">${icon(s.icon)}<span>${s.short}</span></h3><p>${s.line}</p><span class="link-arrow"><span>Explore ${s.short}</span>${icon("arrow")}</span></div></a>`).join("");
 
 /* Capabilities */
 const caps = [["building","Commercial & public buildings","Offices, hospitals, schools and civic buildings."],["road","Roads & bridges","Expressways, interchanges and bridges."],["piling","Deep foundations","Bored, driven and sheet piling."],["beam","Structural steel","Fabrication, supply and erection."],["truck","Heavy haulage","Plant, machinery and materials transport."],["factory","Industrial & logistics","Factories, warehouses and yards."],["home","Residential","Apartments and housing schemes."],["hardhat","Design & build","One partner from concept to handover."]];
-document.getElementById("caps").innerHTML = caps.map(([ic, t, d], i) => `<div class="cap" data-reveal style="--i:${i % 4}"><div class="cap__ico">${icon(ic)}</div><h5>${t}</h5><p>${d}</p></div>`).join("");
+document.getElementById("caps").innerHTML = caps.map(([ic, t, d], i) => `<li class="capx__row" data-reveal style="--i:${i % 2}"><h5 class="ttl">${icon(ic)}<span>${t}</span></h5><p>${d}</p></li>`).join("");
 
 /* Featured projects (CMS: featured on Home) */
 document.getElementById("featuredGrid").innerHTML = D.projects.filter(p => p.featured).slice(0, 6).map(UI.projectCard).join("");

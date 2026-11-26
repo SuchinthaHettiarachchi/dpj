@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#141414">
-<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg?v=17" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DPJ Group of Companies">
 <meta property="og:title" content="Careers | DPJ Group of Companies">
@@ -12,15 +12,15 @@
 <title>Careers | DPJ Group of Companies</title>
 <meta name="description" content="Open positions across DPJ Construction, Piling, Transport and Steel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.palette=new URLSearchParams(location.search).get("palette")||localStorage.getItem("dpj-palette")||"navy"}catch(e){document.documentElement.dataset.palette="navy"}</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=17"><link rel="stylesheet" href="assets/css/base.css?v=17"><link rel="stylesheet" href="assets/css/components.css?v=17"><link rel="stylesheet" href="assets/css/layout.css?v=17"><link rel="stylesheet" href="assets/css/pages.css?v=17"><link rel="stylesheet" href="assets/css/theme.css?v=17">
 </head>
 <body data-page="careers/careers" data-nav="over">
 <header id="site-nav"></header>
 <main>
   <section class="page-hero on-dark"><div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Careers</span></nav>
-    <p class="eyebrow">Careers</p>
     <h1>Build your career with DPJ</h1>
     <p class="lead">Site, engineering and office roles across DPJ Construction, Piling, Transport and Steel.</p>
   </div></section>
@@ -37,19 +37,15 @@
     <div id="jobs"></div>
   </div></section>
 
-  <section class="section" style="padding-top:0"><div class="container"><div class="cta-band">
-    <div><h2>Don't see the right role?</h2><p class="lead">Send your CV to our HR team and we'll contact you when a suitable position opens.</p></div>
-    <div class="actions"><a class="btn btn--dark btn--lg" href="mailto:careers@dpjgroup.lk?subject=General%20CV%20submission">Email your CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></a></div>
-  </div></div></section>
-</main>
-<footer id="site-footer"></footer>
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/site.js?v=9"></script>
+  </main>
+<footer id="site-footer" data-cta-title="Don&#x27;t see the right role?" data-cta-text="Send your CV to our HR team and we&#x27;ll contact you when a suitable position opens." data-cta-primary="Email your CV|mailto:careers@dpjgroup.lk?subject=General%20CV%20submission"></footer>
+<script src="assets/js/data.js?v=17"></script>
+<script src="assets/js/site.js?v=17"></script>
 <script>
 /* ?state=empty shows the "No open positions" state */
 const D = DPJ, { icon, fmtDate, subOf } = UI, Q = new URLSearchParams(location.search);
 const perks = [["trend", "Grow with us", "Training, mentoring and clear paths from site roles to leadership."], ["shield", "Safe sites", "Modern equipment and safety training for everyone on site."], ["users", "Family-run", "Directors visit sites regularly and know their crews."], ["award", "Large projects", "Expressways, bridges, hospitals and port works."]];
-document.getElementById("perks").innerHTML = perks.map(([ic, t, d], i) => `<div class="service" data-reveal style="--i:${i}"><div class="cap__ico">${icon(ic)}</div><h5>${t}</h5><p>${d}</p></div>`).join("");
+document.getElementById("perks").innerHTML = perks.map(([ic, t, d], i) => `<div class="service" data-reveal style="--i:${i}"><h5 class="ttl">${icon(ic)}<span>${t}</span></h5><p>${d}</p></div>`).join("");
 const jobs = Q.get("state") === "empty" ? [] : D.jobs;
 document.getElementById("jobCount").innerHTML = `<b>${jobs.length}</b> open position${jobs.length === 1 ? "" : "s"}`;
 document.getElementById("jobs").innerHTML = jobs.length ? jobs.map((j, i) => `

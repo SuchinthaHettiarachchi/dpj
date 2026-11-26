@@ -33,7 +33,15 @@
     instagram: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01", youtube: "M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9l5 3-5 3z",
     whatsapp: "M4 20l1.3-4A8 8 0 1 1 8 18.7zM9.2 8.5c-.4 2.6 3.5 6.6 6.3 6.3l.6-1.6-2-1-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1-1-2z"
   };
-  const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n] || P.spark}"/></svg>`;
+  /* Concept icons come from Icons8 "Simple Small" (free PNG, credit link in the footer). They are drawn
+     as a mask so they take the current text colour and follow the palette. UI glyphs stay as SVG. */
+  const I8 = { building: "building", piling: "oil-rig", truck: "truck", beam: "metal", road: "road", home: "home", factory: "factory",
+    hardhat: "helmet", ruler: "ruler", layers: "layers", shield: "shield", gauge: "speedometer", drill: "drill", anchor: "anchor",
+    package: "package", crane: "crane", route: "route", clock: "clock", spark: "sparkling", phone: "phone", mail: "new-post",
+    pin: "marker", calendar: "calendar", users: "conference-call", target: "goal", eye: "visible", heart: "like", leaf: "leaf",
+    award: "trophy", handshake: "handshake", trend: "line-chart", briefcase: "briefcase", history: "time-machine",
+    sitemap: "tree-structure", book: "book", compass: "compass", news: "news", grid: "grid", lock: "lock", whatsapp: "whatsapp" };
+  const icon = (n, cls = "") => I8[n] ? `<svg class="i8 ${cls}" viewBox="0 0 24 24" aria-hidden="true" style="--i8:url(https://img.icons8.com/p1em/64/${I8[n]}.png)"></svg>` : `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n] || P.spark}"/></svg>`;
   /* ---------- Stock photo library (Unsplash, free licence) – placeholders until DPJ supplies real photos ---------- */
   const POOLS = {
     construction: ["1541888946425-d81bb19240f5", "1504307651254-35680f356dfd", "1508450859948-4e04fabaa4ea", "1589939705384-5185137a7f0f", "1587582423116-ec07293f0395", "1531834685032-c34bf0d84c77", "1429497419816-9ca5cfb4571a", "1607027919479-e12efc3525b5", "1539788442914-af8df1f9f80d", "1563166423-482a8c14b2d6", "1503708928676-1cb796a0891e", "1529926691761-20fb82067c71"],
@@ -108,10 +116,10 @@
     navEl.innerHTML = `<div class="container nav__inner">${logo}
       <ul class="nav__menu" role="list">${NAV.map(n => n.items
         ? `<li class="has-dd"><button class="nav__link" aria-expanded="false"${section === n.key ? ' aria-current="page"' : ""}>${n.label}${icon("chev")}</button>
-            <ul class="dd${n.wide ? " dd--wide" : ""}">${n.items.map(([h, l, s, i]) => `<li><a href="${h}"${cur(h)}><span class="dd__ico">${icon(i)}</span><span>${l}</span></a></li>`).join("")}</ul></li>`
+            <ul class="dd${n.wide ? " dd--wide" : ""}">${n.items.map(([h, l, s, i]) => `<li><a href="${h}"${cur(h)}><span>${l}</span></a></li>`).join("")}</ul></li>`
         : `<li><a class="nav__link" href="${n.href}"${section === n.key ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}</ul>
-      <div class="nav__cta"><a class="btn btn--dark btn--sm" href="contact.html">Contact us ${icon("arrow")}</a></div>
-      <button class="nav__burger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span></button></div>`;
+      <div class="nav__cta"><a class="navcta" href="contact.html"><span class="navcta__text">Contact us</span><span class="navcta__arrow">${icon("arrow")}</span></a></div>
+      <button class="nav__burger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span></button></div><span class="nav__progress" aria-hidden="true"></span>`;
 
     // dropdown: hover (desktop), click, keyboard, Esc
     navEl.querySelectorAll(".has-dd").forEach(li => {
@@ -148,21 +156,56 @@
     if (Q.get("drawer") === "open") open(true);
   }
 
-  /* ---------- Footer (FRD §2 – Footer) ---------- */
+  /* ---------- Footer: call-to-action card + footer card (client reference, 26 Nov) ----------
+     Each page can set its own call to action on <footer id="site-footer">:
+     data-cta-title, data-cta-text, data-cta-primary="Label|link",
+     data-cta-secondary="Label|link", or data-cta="off" to hide it. */
   const ft = document.getElementById("site-footer");
+  const pair = v => v ? v.split("|") : null;
+  const ctaHTML = o => `<section class="fcta" aria-labelledby="fcta-title">
+      <h2 id="fcta-title">${o.title}</h2><p>${o.text}</p>
+      <div class="fcta__actions"><a class="btn btn--light" href="${o.primary[1]}">${o.primary[0]}</a>${o.secondary ? `<a class="btn btn--outline-light" href="${o.secondary[1]}">${o.secondary[0]}</a>` : ""}</div>
+    </section>`;
+  const CTA_DEFAULT = { title: "Ready to start your project?", text: "Tell us what you are planning and the right DPJ company will get back to you.", primary: ["Contact us", "contact.html"] };
   if (ft) {
-    const c = D.contact;
+    const c = D.contact, a = ft.dataset;
+    const cta = { title: a.ctaTitle || CTA_DEFAULT.title, text: a.ctaText || CTA_DEFAULT.text, primary: pair(a.ctaPrimary) || CTA_DEFAULT.primary, secondary: pair(a.ctaSecondary) };
+    const tel = n => `<a href="tel:${n.replace(/\s/g, "")}">${n}</a>`;
     ft.className = "footer";
-    ft.innerHTML = `<div class="container"><div class="footer__top">
-      <div>${logo}<p>A family-run Sri Lankan group working in construction, piling, transport and steel since 19XX.</p>${socials()}</div>
-      <div><h6>Quick links</h6><ul><li><a href="our-story.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Insights</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h6>Subsidiaries</h6><ul>${D.subsidiaries.map(s => `<li><a href="${s.slug}.html">${s.short}</a></li>`).join("")}</ul></div>
-      <div><h6>Head office</h6><ul class="footer__contact">
-        <li>${icon("pin")}<span>${c.address} <span class="todo">to confirm</span></span></li>
-        <li>${icon("phone")}<span><a href="tel:${c.phone.replace(/\s/g, "")}">${c.phone}</a><br><a href="tel:${c.phone2.replace(/\s/g, "")}">${c.phone2}</a></span></li>
-        <li>${icon("mail")}<a href="mailto:${c.emails.general}">${c.emails.general}</a></li></ul></div>
-      </div>
-      <div class="footer__bar"><span>© 2026 DPJ Group of Companies. All rights reserved.</span><span><a href="privacy-policy.html">Privacy Policy</a></span></div></div>`;
+    ft.innerHTML = `${a.cta === "off" ? "" : `<div class="container"><div class="fcta-slot">${ctaHTML(cta)}</div></div>`}
+      <div class="fpanel"><div class="container">
+        <div class="fcard">
+          <div class="fcard__top">
+            <div class="fcard__brand">${logo}<p>A family-run Sri Lankan group working in construction, piling, transport and steel since 19XX.</p>${socials("socials--plain")}</div>
+            <div class="fcard__cols">
+              <div><h6>Quick links</h6><ul><li><a href="our-story.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Insights</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+              <div><h6>Subsidiaries</h6><ul>${D.subsidiaries.map(s => `<li><a href="${s.slug}.html">${s.short}</a></li>`).join("")}</ul></div>
+              <div><h6>Head office</h6><ul class="fcard__contact">
+                <li><span class="mi">${icon("pin")}</span><span>${c.address} <span class="todo">to confirm</span></span></li>
+                <li><span class="mi">${icon("phone")}</span><span>${tel(c.phone)}<br>${tel(c.phone2)}</span></li>
+                <li><span class="mi">${icon("mail")}</span><a href="mailto:${c.emails.general}">${c.emails.general}</a></li></ul></div>
+            </div>
+            <div class="fmap"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="DPJ Group head office on Google Maps"></iframe></div>
+          </div>
+          <div class="fcard__bar"><span>© 2026 DPJ Group of Companies. All rights reserved.</span><span class="fcard__legal"><a href="https://icons8.com" target="_blank" rel="noopener">Icons by Icons8</a><a href="privacy-policy.html">Privacy Policy</a></span></div>
+        </div>
+        </div>
+      </div>`;
+  }
+  /* Pages that build their content in JS (project detail) set the call to action here */
+  window.UI.setCta = o => {
+    const slot = ft && ft.querySelector(".fcta-slot");
+    if (slot) slot.innerHTML = ctaHTML({ title: o.title || CTA_DEFAULT.title, text: o.text || CTA_DEFAULT.text, primary: o.primary || CTA_DEFAULT.primary, secondary: o.secondary });
+  };
+
+  /* ---------- Colour palette picker (three options for the client to choose from, 26 Nov) ---------- */
+  const PALETTES = [["navy", "Navy & orange", ["#1F3A68", "#56657A", "#F28C28"]], ["coal", "Coal & yellow", ["#161616", "#6B6A66", "#F5B800"]], ["forest", "Forest & beige", ["#2F5D3F", "#A9C29F", "#C69C6D"]]];
+  if (!Q.has("capture")) {
+    const pk = document.createElement("div"); pk.className = "palette"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Colour palette preview");
+    pk.innerHTML = `<span class="palette__label">Palette</span>` + PALETTES.map(([k, l, c]) => `<button type="button" data-p="${k}" aria-pressed="false" title="${l}"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i><i style="background:${c[2]}"></i><span>${l}</span></button>`).join("");
+    const set = k => { document.documentElement.dataset.palette = k; try { localStorage.setItem("dpj-palette", k); } catch (e) {} pk.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === k)); };
+    pk.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.p); });
+    document.body.appendChild(pk); set(document.documentElement.dataset.palette || "navy");
   }
 
   /* ---------- Inner page header: full-bleed photo behind the title ---------- */
@@ -187,11 +230,11 @@
   /* ---------- Shared renderers ---------- */
   UI.projectCard = (p, i = 0) => {
     const s = subOf(p.sub);
-    return `<a class="pcard" href="project.html?slug=${p.slug}" data-sub="${p.sub}" data-reveal style="--i:${i % 3}">
-      <div class="pcard__media">${ph(`Project photo · ${s.short}`, p.tone)}<span class="pcard__no">PRJ-${String(D.projects.indexOf(p) + 1).padStart(3, "0")}</span><span class="pcard__corner"></span></div>
-      <div class="pcard__body"><div class="pcard__top"><span class="tag" data-sub="${p.sub}">${s.short}</span><span class="tag tag--status" data-status="${p.status.toLowerCase()}">${p.status}</span></div>
-      <h4>${p.title}</h4>
-      <dl class="pcard__spec"><div><dt>Location</dt><dd>${p.location}</dd></div><div><dt>Year</dt><dd>${p.year}</dd></div></dl></div></a>`;
+    return `<a class="pcard pcard--plain" href="project.html?slug=${p.slug}" data-sub="${p.sub}" data-reveal style="--i:${i % 3}">
+      <div class="pcard__media">${ph(`Project photo · ${s.short}`, p.tone)}</div>
+      <div class="pcard__meta"><span class="ttl">${icon(s.icon)}<span>${s.short}</span></span><span class="pcard__status" data-status="${p.status.toLowerCase()}">${p.status}</span></div>
+      <h4 class="pcard__title">${p.title}</h4>
+      <p class="pcard__where">${p.location}, ${p.year}</p></a>`;
   };
   UI.postCard = (p, i = 0) => `<a class="post" href="${p.type === "blog" ? "blog-post" : "news-post"}.html?slug=${p.slug}" data-reveal style="--i:${i % 3}">
       <div class="zoom">${ph(`${p.topic} · photo`, p.tone)}</div>
@@ -203,7 +246,56 @@
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  UI.observe = (root = document) => { fillPhotos(root); root.querySelectorAll("[data-reveal]:not(.is-in)").forEach(el => io.observe(el)); };
+  UI.observe = (root = document) => { fillPhotos(root); motion(root); root.querySelectorAll("[data-reveal]:not(.is-in)").forEach(el => io.observe(el)); };
+
+  /* ---------- Motion layer (client feedback 26 Nov: more animation everywhere) ----------
+     Adds reveals to grids, headings and photos that were not tagged by hand,
+     splits section headings into words, unmasks photos as they enter, and runs
+     a light parallax on banner photos. Off under reduced motion and ?capture. */
+  const still = reduce || Q.has("capture");
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io2.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  const SKIP = ".hero-runway, .hero, .nav, .drawer, .lightbox";
+  const STAGGER = ".grid, .pgrid, .caps, .values, .stats, .cta-duo, .fcard__cols, .cdir, .services, .chair-card ul, .hero__figs";
+  const AUTO = "main .section-head > div > *, main .section-head > a, main .section-head > div + div, main section h2, main section .lead, main .stat-block, .fcta h2, .fcta p, .fcta__actions, .fcard";
+  const splitWords = h => {
+    if (h.dataset.split) return; h.dataset.split = "1"; let n = 0;
+    const walk = node => [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const inner = document.createElement("span"); inner.style.setProperty("--w", n++); inner.textContent = part;
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && !c.classList.contains("todo") && c.tagName !== "BR") walk(c);
+    });
+    walk(h);
+  };
+  function motion(root) {
+    if (still) return;
+    root.querySelectorAll(STAGGER).forEach(g => { if (g.closest(SKIP)) return; [...g.children].forEach((c, i) => { if (!c.hasAttribute("data-reveal") && !c.closest("[data-reveal]:not(.grid):not(.pgrid)")) { c.setAttribute("data-reveal", ""); c.style.setProperty("--i", i % 6); } }); });
+    root.querySelectorAll(AUTO).forEach(el => { if (!el.closest("[data-reveal]") && !el.closest(SKIP)) el.setAttribute("data-reveal", ""); });
+    root.querySelectorAll("main section h2, .page-hero h1, .sub-hero h1, .chair-hero h1, .article-hero h1, .fcta h2").forEach(h => { if (h.closest(SKIP)) return; splitWords(h); h.classList.add("words-rise"); io2.observe(h); });
+    root.querySelectorAll(".ph").forEach(ph => { if (ph.closest(SKIP) || ph.classList.contains("ph-reveal")) return; ph.classList.add("ph-reveal"); io2.observe(ph); });
+  }
+  /* parallax on banner photos + scroll progress line in the navbar */
+  if (!still) {
+    let ticking = false;
+    const bar = navEl && navEl.querySelector(".nav__progress");
+    const frame = () => {
+      ticking = false;
+      document.querySelectorAll(".page-hero__bg .ph, .split-bleed__media .ph, .sub-hero__media .ph, .chair-hero__media .ph, .cta-card__big").forEach(el => {
+        const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        el.style.translate = `0 ${((r.top + r.height / 2) - innerHeight / 2) * -0.08}px`;
+      });
+      if (bar) { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    addEventListener("load", frame); frame();
+  }
 
   /* ---------- Count-up numbers ---------- */
   const co = new IntersectionObserver(es => es.forEach(e => {

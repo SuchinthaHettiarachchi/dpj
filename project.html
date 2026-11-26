@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#141414">
-<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg?v=17" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DPJ Group of Companies">
 <meta property="og:title" content="Project | DPJ Group of Companies">
@@ -12,15 +12,16 @@
 <title>Project | DPJ Group of Companies</title>
 <meta name="description" content="Project details, key facts and gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.palette=new URLSearchParams(location.search).get("palette")||localStorage.getItem("dpj-palette")||"navy"}catch(e){document.documentElement.dataset.palette="navy"}</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=17"><link rel="stylesheet" href="assets/css/base.css?v=17"><link rel="stylesheet" href="assets/css/components.css?v=17"><link rel="stylesheet" href="assets/css/layout.css?v=17"><link rel="stylesheet" href="assets/css/pages.css?v=17"><link rel="stylesheet" href="assets/css/theme.css?v=17">
 </head>
 <body data-page="projects/project" data-nav="over">
 <header id="site-nav"></header>
 <main id="main"></main>
 <footer id="site-footer"></footer>
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/site.js?v=9"></script>
+<script src="assets/js/data.js?v=17"></script>
+<script src="assets/js/site.js?v=17"></script>
 <script>
 const D = DPJ, { icon, ph, subOf } = UI;
 const p = D.projects.find(x => x.slug === new URLSearchParams(location.search).get("slug")) || D.projects[0];
@@ -51,7 +52,7 @@ document.getElementById("main").innerHTML = `
   <div class="container pd-story">
     <aside>
       <div class="card"><h6 style="margin-bottom:12px">Delivered by</h6><a class="link-arrow" href="${s.slug}.html"><span>${s.name}</span>${icon("arrow")}</a><p style="font-size:15px;color:var(--color-text-muted);margin-top:8px">${s.line}</p></div>
-      <div class="card" style="background:var(--ink-900);border-color:var(--ink-900)"><h6 style="color:var(--warm-50);margin-bottom:8px">Similar project?</h6><p style="font-size:15px;color:var(--color-text-inverse-muted);margin-bottom:16px">Talk to our ${s.short.toLowerCase()} team.</p><a class="btn btn--sm" href="contact.html">Contact us ${icon("arrow")}</a></div>
+      <div class="card" style="background:var(--ink-900);border-color:var(--ink-900)"><h6 style="color:var(--white);margin-bottom:8px">Similar project?</h6><p style="font-size:15px;color:var(--color-text-inverse-muted);margin-bottom:16px">Talk to our ${s.short.toLowerCase()} team.</p><a class="btn btn--sm" href="contact.html">Contact us ${icon("arrow")}</a></div>
     </aside>
     <div class="article" style="margin:0">
       <p class="eyebrow" data-reveal>The project</p>
@@ -80,10 +81,8 @@ document.getElementById("main").innerHTML = `
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--outline" href="projects.html">${icon("arrowLeft")} Back to projects</a></div></div>
     <div class="pgrid">${related.map(UI.projectCard).join("")}</div>
   </div>
-</section>
-<section class="section" style="padding-top:0"><div class="container"><div class="cta-band">
-  <div><h2>Planning a similar project?</h2><p class="lead">Our ${s.short.toLowerCase()} team can advise on method, programme and cost.</p></div>
-  <div class="actions"><a class="btn btn--dark btn--lg" href="contact.html">Contact us ${icon("arrow")}</a><a class="btn btn--outline btn--lg" href="projects.html">Back to projects</a></div></div></div></section>`;
+</section>`;
+UI.setCta({ title: "Planning a similar project?", text: `Our ${s.short.toLowerCase()} team can advise on method, programme and cost.`, primary: ["Contact us", "contact.html"], secondary: ["Back to projects", "projects.html"] });
 const openLb = UI.lightbox(gal);
 document.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(+b.dataset.i)));
 UI.observe();

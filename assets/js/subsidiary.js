@@ -13,9 +13,8 @@
 <section class="sub-hero on-dark">
   <div class="sub-hero__copy">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${icon("chevR")}<span>Subsidiaries</span>${icon("chevR")}<span aria-current="page">${s.short}</span></nav>
-    <div class="sub-hero__icon">${icon(s.icon)}</div>
     <p class="eyebrow">A DPJ Group company</p>
-    <h1>${s.name}</h1>
+    <h1 class="ttl ttl--xl">${icon(s.icon)}<span>${s.name}</span></h1>
     <p class="lead">${s.tagline}</p>
     <div class="sub-hero__ctas">
       <a class="btn btn--lg" href="projects.html?category=${s.slug}">View ${s.short.toLowerCase()} projects ${icon("arrow")}</a>
@@ -50,7 +49,7 @@
 <section class="section section--subtle">
   <div class="container">
     <div class="section-head"><div><p class="eyebrow" data-reveal>Services & capabilities</p><h2 data-reveal style="--i:1">What ${s.name} does</h2></div></div>
-    <div class="services">${s.services.map(([ic, t, d], i) => `<div class="service" data-reveal style="--i:${i % 3}"><div class="cap__ico">${icon(ic)}</div><h5>${t}</h5><p>${d}</p></div>`).join("")}</div>
+    <div class="services">${s.services.map(([ic, t, d], i) => `<div class="service" data-reveal style="--i:${i % 3}"><h5 class="ttl">${icon(ic)}<span>${t}</span></h5><p>${d}</p></div>`).join("")}</div>
   </div>
 </section>
 
@@ -67,7 +66,7 @@
 <section class="section" style="padding-top:0">
   <div class="container cta-duo">
     <a class="cta-card cta-card--dark" href="board-of-directors.html#${s.slug}-leadership" data-reveal>
-      <span class="eyebrow" style="color:var(--yellow-300)">Leadership</span>
+      <span class="eyebrow" style="color:var(--gold-400)">Leadership</span>
       <h3>Meet the people leading ${s.name}</h3>
       <p>See the directors and managers behind our ${s.short.toLowerCase()} work.</p>
       <span class="btn">View leadership ${icon("arrow")}</span>
@@ -85,7 +84,7 @@
 <section class="section section--subtle">
   <div class="container">
     <div class="section-head"><div><p class="eyebrow">The group</p><h2>Our other companies</h2></div></div>
-    <div class="grid grid-3">${others.map((o, i) => `<a class="scard" href="${o.slug}.html" data-reveal style="min-height:300px;--i:${i}">${ph(o.short, o.tone)}<span class="scard__icon">${icon(o.icon)}</span><div class="scard__body"><h3>${o.short}</h3><span class="link-arrow"><span>Explore</span>${icon("arrow")}</span></div></a>`).join("")}</div>
+    <div class="grid grid-3">${others.map((o, i) => `<a class="scard" href="${o.slug}.html" data-reveal style="--i:${i}">${ph(o.short, o.tone)}<div class="scard__body"><h3 class="ttl">${icon(o.icon)}<span>${o.short}</span></h3><span class="link-arrow"><span>Explore</span>${icon("arrow")}</span></div></a>`).join("")}</div>
   </div>
 </section>`;
   UI.observe(); UI.counters();

@@ -18,7 +18,7 @@
     const [feat, ...rest] = posts;
     main.innerHTML = `
 <section class="page-hero on-dark"><div class="container">${crumbs(`<span aria-current="page">${meta.title}</span>`)}
-  <p class="eyebrow">Insights</p><h1>${meta.title}</h1><p class="lead">${meta.intro}</p></div></section>
+  <h1>${meta.title}</h1><p class="lead">${meta.intro}</p></div></section>
 <section class="section"><div class="container">
   <div class="chips" style="margin-bottom:56px" role="navigation" aria-label="Insights"><a class="chip" href="blog.html" aria-pressed="${type === "blog"}" style="text-decoration:none">Blog</a><a class="chip" href="news.html" aria-pressed="${type === "news"}" style="text-decoration:none">News & CSR</a></div>
   ${Q.get("state") === "empty" ? `<div class="empty"><div class="empty__icon">${icon("news")}</div><h4>No posts yet</h4><p>Check back soon for new ${meta.title.toLowerCase()} updates.</p><a class="btn btn--dark" href="index.html">Back to home</a></div>` : `
@@ -37,7 +37,7 @@
     main.innerHTML = `<div class="read-progress" id="rp"></div>
 <article>
   <header class="article-hero"><div class="container"><div class="article" style="max-width:960px">
-    ${crumbs(`<a href="${meta.list}">${meta.title}</a>`).replace(/crumbs"/, 'crumbs" style="color:var(--sand-600)"')}
+    ${crumbs(`<a href="${meta.list}">${meta.title}</a>`).replace(/crumbs"/, 'crumbs" style="color:var(--grey-600)"')}
     <div class="post__meta" style="margin-top:8px"><span class="tag ${meta.tag}">${p.topic}</span><time datetime="${p.date}">${fmtDate(p.date)}</time></div>
     <h1>${p.title}</h1>
     <div class="meta"><span>By DPJ Group</span><span>·</span><span>4 min read</span>

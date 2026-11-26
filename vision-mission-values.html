@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#141414">
-<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg?v=17" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DPJ Group of Companies">
 <meta property="og:title" content="Vision & Mission, Company Values | DPJ Group of Companies">
@@ -12,15 +12,15 @@
 <title>Vision & Mission, Company Values | DPJ Group of Companies</title>
 <meta name="description" content="DPJ Group's vision, mission and the values behind every project.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=9"><link rel="stylesheet" href="assets/css/base.css?v=9"><link rel="stylesheet" href="assets/css/components.css?v=9"><link rel="stylesheet" href="assets/css/layout.css?v=9"><link rel="stylesheet" href="assets/css/pages.css?v=9"><link rel="stylesheet" href="assets/css/theme.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.palette=new URLSearchParams(location.search).get("palette")||localStorage.getItem("dpj-palette")||"navy"}catch(e){document.documentElement.dataset.palette="navy"}</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=17"><link rel="stylesheet" href="assets/css/base.css?v=17"><link rel="stylesheet" href="assets/css/components.css?v=17"><link rel="stylesheet" href="assets/css/layout.css?v=17"><link rel="stylesheet" href="assets/css/pages.css?v=17"><link rel="stylesheet" href="assets/css/theme.css?v=17">
 </head>
 <body data-page="about/vision-mission-values" data-nav="over">
 <header id="site-nav"></header>
 <main>
   <section class="page-hero on-dark"><div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>About Us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Vision & Mission, Values</span></nav>
-    <p class="eyebrow">About us</p>
     <h1>Vision, Mission & Values</h1>
     <p class="lead">Our vision, our mission and the values we work by.</p>
   </div></section>
@@ -43,17 +43,13 @@
     <div class="values" id="values"></div>
   </div></section>
 
-  <section class="section"><div class="container"><div class="cta-band">
-    <div><h2>See the work</h2><p class="lead">Browse completed and ongoing projects from all four companies.</p></div>
-    <div class="actions"><a class="btn btn--dark btn--lg" href="projects.html">View projects</a><a class="btn btn--outline btn--lg" href="careers.html">Work with us</a></div>
-  </div></div></section>
-</main>
-<footer id="site-footer"></footer>
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/site.js?v=9"></script>
+  </main>
+<footer id="site-footer" data-cta-title="See the work" data-cta-text="Browse completed and ongoing projects from all four companies." data-cta-primary="View projects|projects.html" data-cta-secondary="Work with us|careers.html"></footer>
+<script src="assets/js/data.js?v=17"></script>
+<script src="assets/js/site.js?v=17"></script>
 <script>
 const v = [["shield","Safety first","Everyone goes home safe, every day. No deadline is worth an injury."],["award","Quality","Work is checked at every stage against the drawings and specification."],["handshake","Integrity","Honest quotes, honest timelines and honest conversations."],["users","Our people","We train our people and promote from within."],["clock","Reliability","We do what we say, when we say we will."],["leaf","Responsibility","We keep sites clean and safe for the people who live around them."]];
-document.getElementById("values").innerHTML = v.map(([ic, t, d], i) => `<div class="value" data-reveal style="--i:${i % 3}"><div class="cap__ico" style="margin-bottom:20px">${UI.icon(ic)}</div><h4>${t}</h4><p>${d}</p></div>`).join("");
+document.getElementById("values").innerHTML = v.map(([ic, t, d], i) => `<div class="value" data-reveal style="--i:${i % 3}"><h4 class="ttl">${UI.icon(ic)}<span>${t}</span></h4><p>${d}</p></div>`).join("");
 UI.observe();
 </script>
 </body>
