@@ -5,10 +5,8 @@
    Typography (client feedback 26 Nov): taken from loopindustries.com.
    One family, two weights (Regular 400 for text, Medium 500 for
    headings, links and buttons), line height 1 on headings, no letter
-   spacing, small uppercase labels. Loop uses PP Neue Montreal, a paid
-   font; Inter Tight (free, OFL) stands in until DPJ buys a licence.
-   To switch, add its @font-face and put "PP Neue Montreal" first in
-   --font-sans.
+   spacing, small uppercase labels. Montserrat is loaded from Google
+   Fonts and is used as both the display and body family.
 
    Colour (client feedback 26 Nov): corporate palette in the style of
    descycle.com. Deep corporate blue, fresh green accent, light warm
@@ -90,7 +88,7 @@
   --focus-ring: 0 0 0 3px var(--white), 0 0 0 5px var(--blue-600);
 
   /* ---------- Typography (Loop Industries scale) ---------- */
-  --font-sans:    "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans:    "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-body:    var(--font-sans);
 
