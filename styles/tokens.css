@@ -1,0 +1,198 @@
+/* =========================================================
+   DPJ Group – Design tokens
+   Single source of truth. Mirrors Figma variables 1:1.
+
+   Typography (client feedback 26 Nov): taken from loopindustries.com.
+   One family, two weights (Regular 400 for text, Medium 500 for
+   headings, links and buttons), line height 1 on headings, no letter
+   spacing, small uppercase labels. Montserrat is loaded from Google
+   Fonts and is used as both the display and body family.
+
+   Colour (client feedback 26 Nov): corporate palette in the style of
+   descycle.com. Deep corporate blue, fresh green accent, light warm
+   greys and black. No black-and-yellow. The DPJ logo keeps its own
+   colours.
+   ========================================================= */
+:root {
+  /* ---------- Primitives ---------- */
+  --blue-50:  #EDF1FA;
+  --blue-100: #D9E2F5;
+  --blue-600: #013098;   /* Corporate blue (primary) 11.6:1 on white */
+  --blue-700: #012676;
+  --blue-800: #011C59;
+
+  --gold-50:  #FFF8E1;
+  --gold-100: #FFEDB3;
+  --gold-300: #FFCB3D;
+  --gold-400: #F5B800;   /* DPJ yellow accent: backgrounds with ink text, or text on dark only */
+  --gold-500: #D9A200;
+  --gold-700: #8A6400;   /* yellow-family text on white 5.2:1 */
+
+  --stone-50:  #F7F6F3;
+  --stone-100: #EFEEE9;  /* light grey sections */
+  --stone-200: #E1E0DB;  /* borders, tags, skeletons */
+  --stone-300: #C9C8C2;  /* strong borders */
+
+  --grey-400: #9F9E99;   /* decorative only, not for text on light */
+  --grey-600: #555555;   /* muted text 7.5:1 on white */
+  --grey-800: #2B2B2B;
+
+  --ink-950: #000000;
+  --ink-900: #111111;    /* text and headings */
+  --ink-800: #1C1C1C;
+  --ink-700: #2B2B2B;
+
+  --green-600: #1E7A46;  /* success 5.0:1 */
+  --amber-700: #9A5B00;  /* warning 5.1:1 */
+  --red-700:   #B3261E;  /* error 6.2:1 */
+
+  --white: #FFFFFF;
+
+  /* ---------- Semantic colour roles ---------- */
+  --color-bg:            var(--white);
+  --color-bg-subtle:     var(--stone-100);
+  --color-surface:       var(--white);
+  --color-bg-inverse:    var(--ink-950);
+  --color-border:        var(--stone-200);
+  --color-border-strong: var(--stone-300);
+
+  --color-text:          var(--ink-900);
+  --color-heading:       var(--ink-900);
+  --color-text-muted:    var(--grey-600);
+  --color-text-inverse:  var(--white);
+  --color-text-inverse-muted: rgba(255, 255, 255, .7);
+
+  --color-primary:       var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+
+  --color-accent:        var(--gold-400);
+  --color-accent-hover:  var(--gold-300);
+  --color-accent-press:  var(--gold-500);
+  --color-on-accent:     var(--ink-900); /* text on yellow is always ink */
+
+  --color-link:          var(--blue-600);
+  --color-link-hover:    var(--blue-700);
+  --color-secondary:     var(--blue-600);
+  --color-tertiary:      var(--gold-700);
+
+  --color-success: var(--green-600);
+  --color-warning: var(--amber-700);
+  --color-error:   var(--red-700);
+
+  /* Subsidiary tags (soft tints, ink text) */
+  --sub-construction: var(--gold-100);
+  --sub-piling:       var(--blue-100);
+  --sub-transport:    var(--stone-200);
+  --sub-steel:        #DFE3EA;
+
+  --focus-ring: 0 0 0 3px var(--white), 0 0 0 5px var(--blue-600);
+
+  /* ---------- Typography (Loop Industries scale) ---------- */
+  --font-sans:    var(--font-montserrat), "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-body:    var(--font-sans);
+
+  /* desktop sizes; the 1024px breakpoint below switches to mobile sizes */
+  --fs-h1:   96px;
+  --fs-h2:   64px;
+  --fs-h3:   32px;
+  --fs-h4:   20px;
+  --fs-h5:   16px;
+  --fs-h6:   16px;
+  --fs-big:  48px;   /* statement text */
+  --fs-eyebrow: 12px;
+  --fs-p:    16px;
+  --fs-lead: 24px;
+  --fs-quote: 32px;
+  --fs-button: 16px;
+  --fs-nav:  16px;
+  --fs-label: 14px;
+  --fs-input: 16px; /* never below 16, stops iOS zoom */
+  --fs-small: 14px;
+  --fs-date: 12px;
+  --fs-stat: 64px;
+  --fs-table: 16px;
+  --fs-footer: 14px;
+
+  /* ---------- Spacing scale (only these) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* ---------- Grid ---------- */
+  --container: 1280px;
+  --margin: 80px;  /* desktop 1440 */
+  --gutter: 24px;
+  --section-y: 90px; /* 80% of the earlier 112px (client feedback 26 Nov) */
+
+  /* ---------- Radius ---------- */
+  --r-sm: 4px;   /* inputs, tags */
+  --r-md: 8px;   /* buttons */
+  --r-lg: 16px;  /* cards, images */
+  --r-xl: 24px;  /* footer panels */
+  --r-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-sm: 0 1px 2px rgba(17,17,17,.06), 0 1px 1px rgba(17,17,17,.04);
+  --shadow-md: 0 8px 24px -8px rgba(17,17,17,.18);
+  --shadow-lg: 0 24px 48px -16px rgba(17,17,17,.28);
+
+  /* ---------- Motion (one easing site-wide) ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;   /* buttons 150–200 */
+  --t-med: 250ms;    /* nav, cards */
+  --t-slow: 350ms;   /* filters, drawer */
+  --t-reveal: 500ms;
+
+  --nav-bar: 72px;   /* floating bar height */
+  --nav-top: 24px;   /* gap above the bar */
+  --nav-inset: 32px; /* gap left and right */
+  --nav-h: 96px;     /* space the bar takes at the top of the page */
+}
+
+/* Loop Industries switches to its mobile type sizes at 1024px */
+@media (max-width: 1024px) {
+  :root { --fs-h1: 48px; --fs-h2: 32px; --fs-h3: 24px; --fs-h4: 20px; --fs-big: 24px; --fs-lead: 20px; --fs-quote: 24px; --fs-stat: 48px; }
+}
+@media (max-width: 1023px) {
+  :root { --margin: 40px; --gutter: 20px; --section-y: 77px; --nav-bar: 64px; --nav-top: 16px; --nav-inset: 20px; --nav-h: 80px; }
+}
+@media (max-width: 639px) {
+  :root { --margin: 20px; --gutter: 16px; --section-y: 51px; --nav-bar: 60px; --nav-top: 12px; --nav-inset: 12px; --nav-h: 72px; --fs-nav: 17px; }
+}
+
+/* =========================================================
+   Palette options (client feedback 26 Nov). The client picks one of three;
+   the picker on the site (or ?palette=navy|coal|forest) switches them.
+   Each option refills the same slots, so every component follows:
+   ink = darkest colour and text, blue = primary, gold = accent fill,
+   stone/grey = neutrals. --island stays the DPJ logo yellow in all three.
+   ========================================================= */
+:root { --island: #F5B800; }
+
+/* 1. Navy blue, slate grey, crisp white, warm orange */
+:root, :root[data-palette="navy"] {
+  --ink-950: #0B1A33; --ink-900: #13233F; --ink-800: #1B2F52; --ink-700: #26406B;
+  --blue-50: #EEF2F8; --blue-100: #DCE4F1; --blue-600: #1F3A68; --blue-700: #172C50; --blue-800: #0F1F3A;
+  --gold-50: #FFF3E8; --gold-100: #FFE0C2; --gold-300: #FFA45C; --gold-400: #F28C28; --gold-500: #D9741A; --gold-700: #A3520F;
+  --stone-50: #F7F8FA; --stone-100: #EEF1F4; --stone-200: #DDE2E8; --stone-300: #C3CBD5;
+  --grey-400: #94A0AE; --grey-600: #56657A; --grey-800: #2E3A4A;
+  --color-bg: #FFFFFF;
+}
+/* 2. Coal black, cement grey, safety yellow (burnt orange for text accents), white */
+:root[data-palette="coal"] {
+  --ink-950: #0E0E0E; --ink-900: #161616; --ink-800: #222222; --ink-700: #2E2E2E;
+  --blue-50: #F2F1EE; --blue-100: #E4E2DE; --blue-600: #B5470B; --blue-700: #8F3608; --blue-800: #6E2906;
+  --gold-50: #FFF8E1; --gold-100: #FFEDB3; --gold-300: #FFC933; --gold-400: #F5B800; --gold-500: #D9A200; --gold-700: #8A6400;
+  --stone-50: #F6F5F3; --stone-100: #ECEBE8; --stone-200: #D9D8D4; --stone-300: #BDBCB7;
+  --grey-400: #9A9994; --grey-600: #5C5B57; --grey-800: #3A3A38;
+  --color-bg: #FFFFFF;
+}
+/* 3. Forest / sage green, warm earthy brown and beige, off-white */
+:root[data-palette="forest"] {
+  --ink-950: #14231A; --ink-900: #1C2E22; --ink-800: #24392B; --ink-700: #2F4A37;
+  --blue-50: #EDF2EA; --blue-100: #DCE5D7; --blue-600: #2F5D3F; --blue-700: #234831; --blue-800: #1A3624;
+  --gold-50: #FAF3EA; --gold-100: #F0E2CF; --gold-300: #D7B68F; --gold-400: #C69C6D; --gold-500: #B0875A; --gold-700: #7A5534;
+  --stone-50: #FBF9F4; --stone-100: #F3EEE4; --stone-200: #E4DCCD; --stone-300: #CFC4B0;
+  --grey-400: #A39A8A; --grey-600: #5E5A50; --grey-800: #3B382F;
+  --color-bg: #FDFBF6;
+}

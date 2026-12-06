@@ -1,0 +1,113 @@
+/* Subsidiary page template (FRD: Subsidiary Pages, rough plan until DPJ fills the form).
+   Exactly two CTAs per page: Leadership -> /board-of-directors#<slug>-leadership, Projects -> /projects?category=<slug> */
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import DPJ from "@/lib/data";
+import Footer from "@/components/Footer";
+import { Crumbs, Icon, Ph, ProjectCard, StatBlock, Todo } from "@/components/ui";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => DPJ.subsidiaries.map(s => ({ sub: s.slug }));
+const find = slug => DPJ.subsidiaries.find(x => x.slug === slug);
+
+export async function generateMetadata({ params }) {
+  const s = find((await params).sub);
+  return s ? { title: s.name, description: `${s.name}, a DPJ Group company. Services, key figures, projects and leadership.` } : {};
+}
+
+export default async function SubsidiaryPage({ params }) {
+  const s = find((await params).sub);
+  if (!s) notFound();
+  const projects = DPJ.projects.filter(p => p.sub === s.slug);
+  const others = DPJ.subsidiaries.filter(x => x !== s);
+  const lower = s.short.toLowerCase();
+  return (
+    <>
+      <main>
+        <section className="sub-hero on-dark">
+          <div className="sub-hero__copy">
+            <Crumbs items={[["Subsidiaries"], [s.short]]} />
+            <p className="eyebrow">A DPJ Group company</p>
+            <h1 className="ttl ttl--xl"><Icon name={s.icon} /><span>{s.name}</span></h1>
+            <p className="lead">{s.tagline}</p>
+            <div className="sub-hero__ctas">
+              <Link className="btn btn--lg" href={`/projects?category=${s.slug}`}>View {lower} projects <Icon name="arrow" /></Link>
+              <Link className="btn btn--outline btn--lg" href={`/board-of-directors#${s.slug}-leadership`}>Meet the leadership</Link>
+            </div>
+          </div>
+          <div className="sub-hero__media"><Ph label={`${s.short} · hero photo`} tone={s.tone} /></div>
+        </section>
+
+        <section className="section">
+          <div className="container split">
+            <div>
+              <p className="eyebrow" data-reveal="">Who we are</p>
+              <h2 data-reveal="" style={{ "--i": 1 }}>{s.line}</h2>
+            </div>
+            <div>
+              <p className="lead" data-reveal="">{s.name} is the {lower} arm of DPJ Group. It runs its own equipment and employs its own engineers and crews. <Todo /></p>
+              <p data-reveal="" style={{ "--i": 1 }}>On larger jobs it works with the other DPJ companies, so foundations, steel, haulage and the building itself can sit under one contract.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--dark on-dark section--tight">
+          <div className="container grid grid-4">
+            {s.figures.map(([n, suf, l], i) => <StatBlock key={l} n={n} suffix={suf} label={l} i={i} />)}
+          </div>
+        </section>
+
+        <section className="section section--subtle">
+          <div className="container">
+            <div className="section-head"><div><p className="eyebrow" data-reveal="">Services & capabilities</p><h2 data-reveal="" style={{ "--i": 1 }}>What {s.name} does</h2></div></div>
+            <div className="services">
+              {s.services.map(([ic, t, d], i) => <div key={t} className="service" data-reveal="" style={{ "--i": i % 3 }}><h5 className="ttl"><Icon name={ic} /><span>{t}</span></h5><p>{d}</p></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <div><p className="eyebrow" data-reveal="">Selected projects</p><h2 data-reveal="" style={{ "--i": 1 }}>Recent {lower} work</h2></div>
+              <Link className="btn btn--dark" href={`/projects?category=${s.slug}`}>All {lower} projects <Icon name="arrow" /></Link>
+            </div>
+            <div className="pgrid">{projects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}</div>
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container cta-duo">
+            <Link className="cta-card cta-card--dark" href={`/board-of-directors#${s.slug}-leadership`} data-reveal="">
+              <span className="eyebrow" style={{ color: "var(--gold-400)" }}>Leadership</span>
+              <h3>Meet the people leading {s.name}</h3>
+              <p>See the directors and managers behind our {lower} work.</p>
+              <span className="btn">View leadership <Icon name="arrow" /></span>
+            </Link>
+            <Link className="cta-card cta-card--yellow" href={`/projects?category=${s.slug}`} data-reveal="" style={{ "--i": 1 }}>
+              <span className="eyebrow" style={{ color: "var(--ink-900)" }}>Projects</span>
+              <h3>Explore {lower} projects</h3>
+              <p>Browse completed and ongoing work, filtered to {s.short}.</p>
+              <span className="btn btn--dark">View projects <Icon name="arrow" /></span>
+            </Link>
+          </div>
+        </section>
+
+        <section className="section section--subtle">
+          <div className="container">
+            <div className="section-head"><div><p className="eyebrow">The group</p><h2>Our other companies</h2></div></div>
+            <div className="grid grid-3">
+              {others.map((o, i) => (
+                <Link key={o.slug} className="scard" href={`/${o.slug}`} data-reveal="" style={{ "--i": i }}>
+                  <Ph label={o.short} tone={o.tone} />
+                  <div className="scard__body"><h3 className="ttl"><Icon name={o.icon} /><span>{o.short}</span></h3><span className="link-arrow"><span>Explore</span><Icon name="arrow" /></span></div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

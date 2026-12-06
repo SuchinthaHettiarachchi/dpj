@@ -1,0 +1,3 @@
+/* Next.js port additions */
+.capture .palette { display: none; }
+@media (max-width: 1023px) { #chairGrid { grid-template-columns: 1fr !important; gap: 48px !important; } .chair-card { position: static; max-width: 420px; } }
