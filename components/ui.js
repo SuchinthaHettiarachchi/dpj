@@ -134,10 +134,11 @@ export function DirCard({ d: [role, focus, q], i, sub }) {
   );
 }
 
+/* suffix === null shows n as written (years like 1960 should not count up or get a comma) */
 export function StatBlock({ n, suffix, label, i = 0 }) {
   return (
     <div className="stat-block" data-reveal="" style={{ "--i": i }}>
-      <div className="stat"><span data-count={n}>0</span>{suffix ? <span className="plus">{suffix}</span> : null}</div>
+      <div className="stat">{suffix === null ? <span>{n}</span> : <span data-count={n}>0</span>}{suffix ? <span className={/^\s/.test(suffix) ? "plus unit" : "plus"}>{suffix.trim()}</span> : null}</div>
       <p>{label}</p>
     </div>
   );

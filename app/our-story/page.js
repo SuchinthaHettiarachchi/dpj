@@ -1,36 +1,41 @@
+/* Copy from "DPJ Website Content" (Karalliyadda One, Dec 2026). Sources: Daily FT and Business Today
+   (2013–2019) and the DPJ company profiles. The founder quote block stays hidden until the family supplies one. */
 import Footer from "@/components/Footer";
 import { Timeline } from "@/components/Spy";
 import { PageHero, Ph, StatBlock, Todo } from "@/components/ui";
 
-export const metadata = { title: "Our Story & Legacy", description: "How DPJ Group began, our founder, and the milestones since 19XX." };
+export const metadata = { title: "Our Story Since 1960", description: "From one vehicle carrying port cargo in 1960 to four specialist companies: the history of the DP Jayasinghe Group of Companies, Sri Lanka." };
 
 const milestones = [
-  ["19XX", "The company is founded", "Our founder starts out with one lorry and a small team in Kurunegala.", ["Archive image", "sand"]],
-  ["1985", "First major road contract", "DPJ completes its first provincial road project."],
-  ["1996", "DPJ Piling is established", "Investment in our first bored piling rigs lets DPJ take on bridge and high-rise foundations.", ["Piling rig", "steel"]],
-  ["2001", "Second generation takes the lead", "The founder's children join the leadership and the group begins to formalise."],
-  ["2008", "DPJ Transport and DPJ Steel", "The group sets up its own vehicle fleet and steel fabrication yard."],
-  ["2026", "Third generation joins", "DPJ Group celebrates 50 years as the third generation joins the business.", ["Anniversary", "yellow"], "dates to confirm"]
+  ["1960", "The Group is founded", "Deshabandu D.P. Jayasinghe starts a transport company with one vehicle carrying cargo from the Colombo Port.", ["Archive · first DPJ vehicle", "sand"]],
+  ["2010", "Construction work begins", "The Group takes on construction alongside transport, heavy machinery and logistics."],
+  ["2013", "D P Jayasinghe Piling is launched", "A Rs. 750 million investment creates the piling company, with BAUER rigs from Germany and its own workshop.", ["BAUER piling rig", "steel"]],
+  ["2014", "First landmark piling contract", "DPJ Piling becomes main piling contractor for TATA Housing's One Colombo project in Slave Island."],
+  ["2015", "New Group building in Rajagiriya", "A 10-storey, 103,000 sq ft building opens on Parliament Road."],
+  ["2017", "The BAUER BG 39 arrives", "DPJ Piling brings in its flagship rig for the largest pile diameters."],
+  ["2019", "Ten BAUER rigs strong", "DPJ Piling finishes the Tri-Zen piling contract ahead of schedule."],
+  ["2025", "Colombo West International Container Terminal", "DPJ Piling completes 555 piles for the new deep-water terminal.", ["Container terminal piling", "steel"]],
+  ["2026", "DPJ Steel Engineering is established", "The fourth company becomes local agent of GB Industrial, Vietnam, for pre-engineered steel buildings."]
 ];
 
 export default function OurStory() {
   return (
     <>
       <main>
-        <PageHero crumbs={[["About Us"], ["Our Story & Legacy"]]} title="Our Story & Legacy" lead="How a one-lorry business in Kurunegala became DPJ Group." bg="construction site" />
+        <PageHero crumbs={[["About Us"], ["Our Story & Legacy"]]} title="Our Story & Legacy" lead="From one vehicle at the Colombo Port in 1960 to the DP Jayasinghe Group of Companies." bg="construction site" />
 
-        {/* Beginning of the company */}
+        {/* Where it began */}
         <section className="section"><div className="container split">
           <div>
             <p className="eyebrow" data-reveal="">Where it began</p>
-            <h2 data-reveal="" style={{ "--i": 1 }}>From one lorry to four companies</h2>
-            <p className="lead" data-reveal="" style={{ "--i": 2, marginTop: 20 }}>In 19XX, our founder started with a single lorry, a small crew and a reputation for finishing what he started. <Todo /></p>
-            <p data-reveal="">Word spread through Kurunegala and beyond. Small jobs became roads, roads became bridges, and the family business grew into four specialist companies.</p>
-            <p data-reveal="">Today the second and third generations run DPJ Group.</p>
+            <h2 data-reveal="" style={{ "--i": 1 }}>From one vehicle to four companies</h2>
+            <p className="lead" data-reveal="" style={{ "--i": 2, marginTop: 20 }}>In 1960, Deshabandu D.P. Jayasinghe started a transport business with a single vehicle, carrying cargo from the Colombo Port.</p>
+            <p data-reveal="">One contract led to the next. The fleet grew into heavy machinery, a container yard beside the port, and clearing and forwarding services. Construction work followed in 2010, and in 2013 the Group launched D P Jayasinghe Piling with BAUER rigs from Germany.</p>
+            <p data-reveal="">Today four specialist companies in construction, piling, transport and steel engineering work as one group from DPJ Tower, Colombo 09, led by Chairman and Managing Director D. Upali Jayasinghe.</p>
           </div>
           <div className="grid grid-2" data-reveal="" style={{ alignItems: "end" }}>
-            <figure style={{ margin: 0 }}><Ph label="Archive · 1970s" tone="sand" ratio="3/4" /><figcaption style={{ marginTop: 10 }}>The first company lorry <Todo /></figcaption></figure>
-            <figure style={{ margin: 0 }}><Ph label="Archive · first site" tone="ink" ratio="1" /><figcaption style={{ marginTop: 10 }}>One of our earliest sites</figcaption></figure>
+            <figure style={{ margin: 0 }}><Ph label="Archive · first DPJ vehicle" tone="sand" ratio="3/4" /><figcaption style={{ marginTop: 10 }}>The first DPJ vehicle <Todo>photo to supply</Todo></figcaption></figure>
+            <figure style={{ margin: 0 }}><Ph label="Archive · early fleet" tone="ink" ratio="1" /><figcaption style={{ marginTop: 10 }}>One of the early fleet</figcaption></figure>
           </div>
         </div></section>
 
@@ -39,22 +44,21 @@ export default function OurStory() {
           <Ph label="Founder portrait · 4:5" tone="sand" data-reveal="" />
           <div>
             <p className="eyebrow" data-reveal="">Our founder</p>
-            <h2 data-reveal="" style={{ "--i": 1 }}>Founder&apos;s Full Name <Todo /></h2>
-            <p className="dcard__role" style={{ fontSize: 16, margin: "12px 0 24px" }} data-reveal="">Founder, DPJ Group · 19XX to 20XX</p>
-            <p data-reveal="">Born in Kurunegala, our founder learned the trade on site, carrying materials before he ever managed a project. He believed a contractor&apos;s word was his most valuable tool, and that every worker deserved to go home safe.</p>
-            <p data-reveal="">His standards still guide us: quote honestly, build carefully, and treat every client&apos;s project as if it were our own home.</p>
-            <div className="quote-xl" style={{ marginTop: 36 }} data-reveal=""><blockquote>“Build it so well that your grandchildren will be proud to drive past it.”</blockquote></div>
+            <h2 data-reveal="" style={{ "--i": 1 }}>Deshabandu D.P. Jayasinghe</h2>
+            <p className="dcard__role" style={{ fontSize: 16, margin: "12px 0 24px" }} data-reveal="">Founder, DP Jayasinghe Group of Companies · 1960</p>
+            <p data-reveal="">Deshabandu D.P. Jayasinghe founded the Group in 1960 as a transport company, with one vehicle and the Colombo Port as his first place of work.</p>
+            <p data-reveal="">From that start he built a family-owned group spanning transport, heavy machinery, construction, logistics and property. All four DPJ companies grew from the business he started.</p>
           </div>
         </div></section>
 
         {/* Milestones */}
         <section className="section"><div className="container">
-          <div className="section-head"><div><p className="eyebrow" data-reveal="">Milestones</p><h2 data-reveal="" style={{ "--i": 1 }}>Milestones since 19XX</h2></div></div>
+          <div className="section-head"><div><p className="eyebrow" data-reveal="">Milestones</p><h2 data-reveal="" style={{ "--i": 1 }}>Milestones since 1960</h2></div></div>
           <Timeline>
-            {milestones.map(([year, title, text, photo, todo]) => (
+            {milestones.map(([year, title, text, photo]) => (
               <div className="tl" data-reveal="" key={year}>
                 <div className="tl__year">{year}</div>
-                <div className="tl__body"><h4>{title}</h4><p>{text}{todo ? <> <Todo>{todo}</Todo></> : null}</p>{photo ? <Ph label={photo[0]} tone={photo[1]} /> : null}</div>
+                <div className="tl__body"><h4>{title}</h4><p>{text}</p>{photo ? <Ph label={photo[0]} tone={photo[1]} /> : null}</div>
               </div>
             ))}
           </Timeline>
@@ -62,12 +66,12 @@ export default function OurStory() {
 
         {/* Legacy figures */}
         <section className="section section--dark on-dark"><div className="container">
-          <div className="section-head"><div><p className="eyebrow">Our legacy in numbers</p><h2>DPJ in numbers</h2></div></div>
+          <div className="section-head"><div><p className="eyebrow">Our legacy in numbers</p><h2>Six decades in numbers</h2></div></div>
           <div className="grid grid-4">
-            <StatBlock n="50" suffix="+" label="Years in business" />
-            <StatBlock n="3" label="Generations of one family" i={1} />
-            <StatBlock n="4" label="Specialist companies" i={2} />
-            <StatBlock n="1200" suffix="+" label="Projects completed" i={3} />
+            <StatBlock n="1960" suffix={null} label="Year the Group was founded" />
+            <StatBlock n="4" label="Specialist companies" i={1} />
+            <StatBlock n="11" label="BAUER piling rigs" i={2} />
+            <StatBlock n="200" suffix="+" label="Piling engineers and specialists" i={3} />
           </div>
         </div></section>
       </main>

@@ -12,7 +12,7 @@ const find = slug => DPJ.subsidiaries.find(x => x.slug === slug);
 
 export async function generateMetadata({ params }) {
   const s = find((await params).sub);
-  return s ? { title: s.name, description: `${s.name}, a DPJ Group company. Services, key figures, projects and leadership.` } : {};
+  return s ? { title: { absolute: s.title }, description: s.description } : {};
 }
 
 export default async function SubsidiaryPage({ params }) {
@@ -35,7 +35,7 @@ export default async function SubsidiaryPage({ params }) {
               <Link className="btn btn--outline btn--lg" href={`/board-of-directors#${s.slug}-leadership`}>Meet the leadership</Link>
             </div>
           </div>
-          <div className="sub-hero__media"><Ph label={`${s.short} · hero photo`} tone={s.tone} /></div>
+          <div className="sub-hero__media"><Ph label={s.heroPhoto} tone={s.tone} /></div>
         </section>
 
         <section className="section">
@@ -45,8 +45,9 @@ export default async function SubsidiaryPage({ params }) {
               <h2 data-reveal="" style={{ "--i": 1 }}>{s.line}</h2>
             </div>
             <div>
-              <p className="lead" data-reveal="">{s.name} is the {lower} arm of DPJ Group. It runs its own equipment and employs its own engineers and crews. <Todo /></p>
-              <p data-reveal="" style={{ "--i": 1 }}>On larger jobs it works with the other DPJ companies, so foundations, steel, haulage and the building itself can sit under one contract.</p>
+              <p className="lead" data-reveal="">{s.lead}</p>
+              <p data-reveal="" style={{ "--i": 1 }}>{s.para}</p>
+              <p className="reg-strip" data-reveal="" style={{ "--i": 2 }}>{s.strip}</p>
             </div>
           </div>
         </section>
@@ -66,7 +67,36 @@ export default async function SubsidiaryPage({ params }) {
           </div>
         </section>
 
-        <section className="section">
+        {s.cranes ? (
+          <section className="section">
+            <div className="container">
+              <div className="section-head"><div><p className="eyebrow" data-reveal="">Our crane fleet</p><h2 data-reveal="" style={{ "--i": 1 }}>Mobile cranes from 80 to 250 tons</h2></div></div>
+              <ul className="fleet">
+                {s.cranes.map(([model, spec], i) => <li key={model} className="fleet__row" data-reveal="" style={{ "--i": i % 3 }}><h5 className="ttl"><Icon name="crane" /><span>{model}</span></h5><p>{spec}</p></li>)}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
+        {s.partner ? (
+          <section className="section">
+            <div className="container split partner">
+              <div>
+                <div className="partner__logo" data-reveal="">GB Industrial logo <Todo>awaiting approval</Todo></div>
+                <p className="eyebrow" data-reveal="">Our partner</p>
+                <h2 data-reveal="" style={{ "--i": 1 }}>Backed by GB Industrial, Vietnam</h2>
+                {s.partner.paras.map((t, i) => <p key={i} className={i ? undefined : "lead"} data-reveal="" style={{ "--i": i + 1 }}>{t}</p>)}
+                <div className="partner__lists">
+                  <div data-reveal=""><h6>GB Industrial</h6><ul>{s.partner.gb.map(t => <li key={t}>{t}</li>)}</ul></div>
+                  <div data-reveal="" style={{ "--i": 1 }}><h6>DPJ Steel</h6><ul>{s.partner.dpj.map(t => <li key={t}>{t}</li>)}</ul></div>
+                </div>
+              </div>
+              <Ph label="GB Industrial steel factory floor" tone="sand" ratio="4/5" />
+            </div>
+          </section>
+        ) : null}
+
+        <section className="section" style={s.cranes || s.partner ? { paddingTop: 0 } : undefined}>
           <div className="container">
             <div className="section-head">
               <div><p className="eyebrow" data-reveal="">Selected projects</p><h2 data-reveal="" style={{ "--i": 1 }}>Recent {lower} work</h2></div>
