@@ -39,7 +39,7 @@ export default function Footer({ cta = {} }) {
             </div>
             <div className="fmap"><iframe src={`https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&z=13&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="DPJ Group head office on Google Maps"></iframe></div>
           </div>
-          <div className="fcard__bar"><span>© 2026 DPJ Group of Companies. All rights reserved.</span><span className="fcard__legal"><a href="https://icons8.com" target="_blank" rel="noopener">Icons by Icons8</a><A href="/privacy-policy">Privacy Policy</A></span></div>
+          <div className="fcard__bar"><span>© 2026 DPJ Group of Companies. All rights reserved.</span><span className="fcard__legal"><A href="/privacy-policy">Privacy Policy</A></span></div>
         </div>
       </div></div>
     </footer>
