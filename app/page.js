@@ -19,14 +19,14 @@ export default function Home() {
         <section id="legacy" className="split-bleed">
           <div className="split-bleed__text">
             <p className="eyebrow" data-reveal="">Our legacy</p>
-            <h2 data-reveal="" style={{ "--i": 1 }}>A family business, now in its third generation</h2>
-            <p className="lead" data-reveal="" style={{ "--i": 1 }}>DPJ started in Kurunegala in 19XX with one lorry. Today it runs four companies covering construction, piling, transport and steel.</p>
+            <h2 data-reveal="" style={{ "--i": 1 }}>A family-owned group, six decades on</h2>
+            <p className="lead" data-reveal="" style={{ "--i": 1 }}>DPJ began in 1960 with one vehicle carrying cargo from the Colombo Port. Today it runs four companies covering construction, piling, transport and steel.</p>
             <p data-reveal="" style={{ "--i": 2 }}>Because the four companies share plant, people and a head office, a client can give DPJ the foundations, the steel frame and the haulage on the same job.</p>
-            <div className="since-big" data-reveal="" style={{ "--i": 3 }}><span>A family business since</span><b>19XX</b></div>
+            <div className="since-big" data-reveal="" style={{ "--i": 3 }}><span>Building Sri Lanka since</span><b>1960</b></div>
             <div className="stats">
-              <StatBlock n="50" suffix="+" label="Years building" i={0} />
-              <StatBlock n="1200" suffix="+" label="Projects completed" i={1} />
-              <StatBlock n="1500" suffix="+" label="People" i={2} />
+              <StatBlock n="60" suffix="+" label="Years building" i={0} />
+              <StatBlock n="4" label="Specialist companies" i={1} />
+              <StatBlock n="11" label="BAUER piling rigs" i={2} />
             </div>
             <p style={{ marginTop: 48 }} data-reveal=""><Link className="link-arrow" href="/our-story"><span>Read our story</span><Icon name="arrow" /></Link></p>
           </div>

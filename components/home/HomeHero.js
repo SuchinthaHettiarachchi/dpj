@@ -9,10 +9,10 @@ import { ISLAND_PATH } from "@/lib/island";
 
 /* Hero slides: mirrors the CMS "Home page hero" fields */
 const slides = [
-  { tab: "DPJ Group", lines: ["Building in Sri Lanka", "since <em>19XX</em>"], sub: "Four companies covering construction, piling, transport and steel, run by one family now in its third generation.", cta1: ["Explore our projects", "/projects"], cta2: ["Our story", "/our-story"], tone: "ink" },
-  { tab: "Construction", lines: ["Roads, bridges", "and <em>buildings</em>"], sub: "DPJ Construction builds roads, bridges, hospitals and offices, from design through to handover.", cta1: ["DPJ Construction", "/construction"], cta2: ["Construction projects", "/projects?category=construction"], tone: "steel" },
-  { tab: "Piling & Steel", lines: ["Piling and", "structural <em>steel</em>"], sub: "Bored piles to 60 m and 40,000 tonnes of structural steel fabricated in our own yard.", cta1: ["DPJ Piling", "/piling"], cta2: ["DPJ Steel", "/steel"], tone: "sand" },
-  { tab: "Transport", lines: ["Heavy haulage,", "<em>day and night</em>"], sub: "A fleet of 150 vehicles moving plant, machinery and materials to sites across the island.", cta1: ["DPJ Transport", "/transport"], cta2: ["Contact dispatch", "/contact"], tone: "terra" }
+  { tab: "DPJ Group", lines: ["Building in Sri Lanka", "since <em>1960</em>"], sub: "Four companies covering construction, piling, transport and steel, grown from one vehicle at the Colombo Port.", cta1: ["Explore our projects", "/projects"], cta2: ["Our story", "/our-story"], tone: "ink" },
+  { tab: "Construction", lines: ["Buildings and", "<em>civil works</em>"], sub: "DPJ Construction, a CIDA Grade C4 contractor, builds for public and private clients, from pumping stations to commercial buildings.", cta1: ["DPJ Construction", "/construction"], cta2: ["Construction projects", "/projects?category=construction"], tone: "steel" },
+  { tab: "Piling & Steel", lines: ["Piling and", "structural <em>steel</em>"], sub: "11 BAUER piling rigs, including South Asia's largest, and pre-engineered steel buildings from GB Industrial, Vietnam.", cta1: ["DPJ Piling", "/piling"], cta2: ["DPJ Steel", "/steel"], tone: "sand" },
+  { tab: "Transport", lines: ["Cranes and", "<em>heavy haulage</em>"], sub: "Mobile cranes up to 250 tons, heavy machinery and container haulage, from the company where DPJ began in 1960.", cta1: ["DPJ Transport", "/transport"], cta2: ["Contact dispatch", "/contact"], tone: "terra" }
 ];
 const TAB_ICONS = ["sitemap", "building", "piling", "truck"];
 
@@ -137,19 +137,19 @@ export default function HomeHero() {
         <canvas className="hero__mask" ref={canvas} aria-hidden="true"></canvas>
         <div className="hero__final" aria-hidden="true">
           <div className="container"><div className="hero__final-inner">
-            <h2>Building in Sri Lanka <em>since 19XX</em></h2>
-            <p>Construction, piling, transport and steel, run by the same family for three generations.</p>
+            <h2>Building in Sri Lanka <em>since 1960</em></h2>
+            <p>Construction, piling, transport and steel, grown from one vehicle at the Colombo Port.</p>
             <dl className="hero__figs">
-              <div><dt>50+</dt><dd>Years building</dd></div>
-              <div><dt>1,200+</dt><dd>Projects delivered</dd></div>
+              <div><dt>60+</dt><dd>Years building</dd></div>
+              <div><dt>11</dt><dd>BAUER piling rigs</dd></div>
               <div><dt>4</dt><dd>Specialist companies</dd></div>
             </dl>
           </div></div>
         </div>
         <div className="hero__edge"></div>
         <div className="hero__badge" aria-hidden="true">
-          <svg className="ring" viewBox="0 0 152 152"><defs><path id="c" d="M76 76m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" /></defs><text fontFamily="Inter" fontSize="10.5" fontWeight="600" letterSpacing="3.4" fill="#F5B800"><textPath href="#c">DPJ GROUP OF COMPANIES · SINCE 19XX ·</textPath></text></svg>
-          <div><b>50+</b><small>Years</small></div>
+          <svg className="ring" viewBox="0 0 152 152"><defs><path id="c" d="M76 76m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" /></defs><text fontFamily="Inter" fontSize="10.5" fontWeight="600" letterSpacing="3.4" fill="#F5B800"><textPath href="#c">DPJ GROUP OF COMPANIES · SINCE 1960 ·</textPath></text></svg>
+          <div><b>60+</b><small>Years</small></div>
         </div>
         <div className="hero__content"><div className="container"><div className="hero__copy">
           <p className="eyebrow">DPJ Group of Companies</p>

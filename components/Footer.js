@@ -25,7 +25,7 @@ export default function Footer({ cta = {} }) {
       <div className="fpanel"><div className="container">
         <div className="fcard">
           <div className="fcard__top">
-            <div className="fcard__brand"><Logo /><p>A family-run Sri Lankan group working in construction, piling, transport and steel since 19XX.</p><Socials className="socials--plain" /></div>
+            <div className="fcard__brand"><Logo /><p>A family-owned Sri Lankan group working in construction, piling, transport and steel since 1960.</p><Socials className="socials--plain" /></div>
             <div className="fcard__cols">
               <div><h6>Quick links</h6><ul>
                 <li><A href="/our-story">About Us</A></li><li><A href="/projects">Projects</A></li><li><A href="/blog">Insights</A></li><li><A href="/careers">Careers</A></li><li><A href="/contact">Contact</A></li>

@@ -100,7 +100,7 @@ export function InsightsPost({ type, slug }) {
             <figure><Ph label="In-article image · 16:9" tone="steel" seed={p.slug} /><figcaption>Our team on site <Todo>caption to confirm</Todo></figcaption></figure>
             <h3>What it means for our clients</h3>
             <p>When piling, steel and transport come from the same group, there are fewer handovers between contractors and fewer gaps in the programme.</p>
-            <div className="quote-xl" style={{ margin: "40px 0" }}><blockquote>“The way we work hasn&apos;t changed in fifty years. We just have better tools.”</blockquote></div>
+            <div className="quote-xl" style={{ margin: "40px 0" }}><blockquote>“The way we work hasn&apos;t changed in six decades. We just have better tools.”</blockquote></div>
             <p>For more on this {type === "blog" ? "topic" : "story"}, contact our team.</p>
             <div className="gallery-2"><Ph label="Gallery image 1" tone="sand" seed={p.slug} /><Ph label="Gallery image 2" tone="terra" seed={p.slug} /></div>
             <div className="article-foot">
