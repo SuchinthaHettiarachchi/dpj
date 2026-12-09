@@ -8,10 +8,8 @@
    spacing, small uppercase labels. Montserrat is loaded from Google
    Fonts and is used as both the display and body family.
 
-   Colour (client feedback 26 Nov): corporate palette in the style of
-   descycle.com. Deep corporate blue, fresh green accent, light warm
-   greys and black. No black-and-yellow. The DPJ logo keeps its own
-   colours.
+   Colour (client decision, Dec 2026): navy blue with the DPJ logo
+   yellow. The final values are in the palette block at the end.
    ========================================================= */
 :root {
   /* ---------- Primitives ---------- */
@@ -161,38 +159,16 @@
 }
 
 /* =========================================================
-   Palette options (client feedback 26 Nov). The client picks one of three;
-   the picker on the site (or ?palette=navy|coal|forest) switches them.
-   Each option refills the same slots, so every component follows:
-   ink = darkest colour and text, blue = primary, gold = accent fill,
-   stone/grey = neutrals. --island stays the DPJ logo yellow in all three.
+   Final palette (client decision, Dec 2026): navy blue with the DPJ logo yellow.
+   Yellow (#FFED0E, sampled from the logo) is a fill or text-on-dark colour only:
+   text on yellow is always ink, and yellow text never sits on white.
    ========================================================= */
-:root { --island: #F5B800; }
-
-/* 1. Navy blue, slate grey, crisp white, warm orange */
-:root, :root[data-palette="navy"] {
+:root {
+  --island: #FFED0E; /* Sri Lanka map takeover on the home hero */
   --ink-950: #0B1A33; --ink-900: #13233F; --ink-800: #1B2F52; --ink-700: #26406B;
   --blue-50: #EEF2F8; --blue-100: #DCE4F1; --blue-600: #1F3A68; --blue-700: #172C50; --blue-800: #0F1F3A;
-  --gold-50: #FFF3E8; --gold-100: #FFE0C2; --gold-300: #FFA45C; --gold-400: #F28C28; --gold-500: #D9741A; --gold-700: #A3520F;
+  --gold-50: #FFFCE0; --gold-100: #FFF7A8; --gold-300: #FFF25C; --gold-400: #FFED0E; --gold-500: #E6D400; --gold-700: #6E6400;
   --stone-50: #F7F8FA; --stone-100: #EEF1F4; --stone-200: #DDE2E8; --stone-300: #C3CBD5;
   --grey-400: #94A0AE; --grey-600: #56657A; --grey-800: #2E3A4A;
   --color-bg: #FFFFFF;
-}
-/* 2. Coal black, cement grey, safety yellow (burnt orange for text accents), white */
-:root[data-palette="coal"] {
-  --ink-950: #0E0E0E; --ink-900: #161616; --ink-800: #222222; --ink-700: #2E2E2E;
-  --blue-50: #F2F1EE; --blue-100: #E4E2DE; --blue-600: #B5470B; --blue-700: #8F3608; --blue-800: #6E2906;
-  --gold-50: #FFF8E1; --gold-100: #FFEDB3; --gold-300: #FFC933; --gold-400: #F5B800; --gold-500: #D9A200; --gold-700: #8A6400;
-  --stone-50: #F6F5F3; --stone-100: #ECEBE8; --stone-200: #D9D8D4; --stone-300: #BDBCB7;
-  --grey-400: #9A9994; --grey-600: #5C5B57; --grey-800: #3A3A38;
-  --color-bg: #FFFFFF;
-}
-/* 3. Forest / sage green, warm earthy brown and beige, off-white */
-:root[data-palette="forest"] {
-  --ink-950: #14231A; --ink-900: #1C2E22; --ink-800: #24392B; --ink-700: #2F4A37;
-  --blue-50: #EDF2EA; --blue-100: #DCE5D7; --blue-600: #2F5D3F; --blue-700: #234831; --blue-800: #1A3624;
-  --gold-50: #FAF3EA; --gold-100: #F0E2CF; --gold-300: #D7B68F; --gold-400: #C69C6D; --gold-500: #B0875A; --gold-700: #7A5534;
-  --stone-50: #FBF9F4; --stone-100: #F3EEE4; --stone-200: #E4DCCD; --stone-300: #CFC4B0;
-  --grey-400: #A39A8A; --grey-600: #5E5A50; --grey-800: #3B382F;
-  --color-bg: #FDFBF6;
 }

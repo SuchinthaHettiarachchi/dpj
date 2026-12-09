@@ -57,7 +57,6 @@ export default function Home() {
           <div className="container">
             <div className="section-head">
               <div><p className="eyebrow" data-reveal="">Capabilities</p><h2 data-reveal="" style={{ "--i": 1 }}>What we build, and who we build for</h2></div>
-              <Link className="btn btn--outline" href="/group-overview" data-reveal="">Group overview <Icon name="arrow" /></Link>
             </div>
             <ul className="capx">
               {caps.map(([ic, t, d], i) => <li key={t} className="capx__row" data-reveal="" style={{ "--i": i % 2 }}><h5 className="ttl"><Icon name={ic} /><span>{t}</span></h5><p>{d}</p></li>)}

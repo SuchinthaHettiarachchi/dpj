@@ -33,11 +33,12 @@ Old `.html` links (for example `/contact.html` or `/project.html?slug=…`) redi
 - **Photos are free Unsplash stock images**, listed in `lib/assets.js`. Replace them with DPJ's own photos before launch.
 - **Forms are simulated.** Contact enquiries show the success screen, but nothing is sent yet.
 - **Search engines are blocked.** `public/robots.txt`, the `robots` metadata in `app/layout.js` and the `X-Robots-Tag` header in `next.config.mjs` all stop indexing. Remove all three at launch.
-- **Palette picker.** The bottom-left switcher previews the three colour palettes. Remove `PalettePicker` from `app/layout.js` once DPJ picks one.
+- **Colours.** Navy blue with the DPJ logo yellow (#FFED0E), set in `styles/tokens.css`. Yellow is only used as a fill or on dark backgrounds.
+- **Page transition.** `app/template.js` and the `.pt-` rules in `styles/next.css`.
 
 ## Demo states (useful in client reviews)
 - `/projects?category=construction|piling|transport|steel` filters the projects
 - `/projects?state=loading` / `?state=empty`
 - `/contact?state=error|sending|success|failure` and `?type=careers` (pre-selects the enquiry type)
 - `/careers?state=empty`, `/blog?state=empty`, `/news?state=empty`
-- `?palette=navy|coal|forest`, `?nav=scrolled`, `?drawer=open`, `?capture` (everything visible, motion paused)
+- `?nav=scrolled`, `?drawer=open`, `?capture` (everything visible, motion paused)

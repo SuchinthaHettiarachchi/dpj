@@ -2,7 +2,7 @@
    DPJ Group – site layout layer (loaded last)
    Typography and colour come ONLY from tokens.css + base.css:
    Loop Industries type system (one family, Regular + Medium,
-   no letter spacing) and a corporate blue / green / grey palette
+   no letter spacing) and the navy and DPJ logo yellow palette
    in the style of DEScycle (client feedback 26 Nov).
    This file adds the photo-led corporate layouts on top of them
    and never introduces one-off colours or fonts.
@@ -340,15 +340,6 @@
 .fcard__legal { display: inline-flex; gap: 20px; flex-wrap: wrap; }
 /* Home banner: no tabs under the hero (client feedback 26 Nov) */
 .hero__tabs { display: none !important; }
-/* Palette picker (review aid; remove before launch) */
-.palette { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 95; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--color-border); box-shadow: var(--shadow-md); font-size: 12px; }
-.palette__label { padding: 0 8px 0 6px; text-transform: uppercase; color: var(--grey-600); }
-.palette button { display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 10px 0 8px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; color: var(--ink-900); }
-.palette button i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
-.palette button span { margin-left: 6px; }
-.palette button:hover { background: var(--stone-100); }
-.palette button[aria-pressed="true"] { background: var(--ink-950); color: var(--white); }
-@media (max-width: 639px) { .palette span { display: none; } .palette button span { display: none; } .palette { left: 12px; bottom: 12px; } }
 
 /* ================= PLAINER CARDS (client feedback 26 Nov: "feels AI made") ================= */
 /* Icon sits in front of the title instead of in a tile above it */

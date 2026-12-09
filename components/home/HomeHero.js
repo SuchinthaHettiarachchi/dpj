@@ -6,15 +6,22 @@
 import { useEffect, useRef, useState } from "react";
 import { A, Icon, Ph } from "../ui";
 import { ISLAND_PATH } from "@/lib/island";
+import DPJ from "@/lib/data";
 
-/* Hero slides: mirrors the CMS "Home page hero" fields */
-const slides = [
-  { tab: "DPJ Group", lines: ["Building in Sri Lanka", "since <em>1960</em>"], sub: "Four companies covering construction, piling, transport and steel, grown from one vehicle at the Colombo Port.", cta1: ["Explore our projects", "/projects"], cta2: ["Our story", "/our-story"], tone: "ink" },
-  { tab: "Construction", lines: ["Buildings and", "<em>civil works</em>"], sub: "DPJ Construction, a CIDA Grade C4 contractor, builds for public and private clients, from pumping stations to commercial buildings.", cta1: ["DPJ Construction", "/construction"], cta2: ["Construction projects", "/projects?category=construction"], tone: "steel" },
-  { tab: "Piling & Steel", lines: ["Piling and", "structural <em>steel</em>"], sub: "11 BAUER piling rigs, including South Asia's largest, and pre-engineered steel buildings from GB Industrial, Vietnam.", cta1: ["DPJ Piling", "/piling"], cta2: ["DPJ Steel", "/steel"], tone: "sand" },
-  { tab: "Transport", lines: ["Cranes and", "<em>heavy haulage</em>"], sub: "Mobile cranes up to 250 tons, heavy machinery and container haulage, from the company where DPJ began in 1960.", cta1: ["DPJ Transport", "/transport"], cta2: ["Contact dispatch", "/contact"], tone: "terra" }
-];
-const TAB_ICONS = ["sitemap", "building", "piling", "truck"];
+/* Hero slides: one banner per subsidiary (client decision, Dec 2026). Mirrors the CMS "Home page hero"
+   fields; the sub-headlines are each company's tagline from lib/data.js. */
+const HEADLINES = {
+  construction: ["Buildings and", "<em>civil works</em>"],
+  piling: ["Deep", "<em>foundations</em>"],
+  transport: ["Cranes and", "<em>heavy haulage</em>"],
+  steel: ["Pre-engineered", "<em>steel buildings</em>"]
+};
+const PHOTOS = { construction: "Construction site", piling: "Piling rig", transport: "Transport crane", steel: "Steel frame" };
+const slides = DPJ.subsidiaries.map(s => ({
+  tab: s.short, eyebrow: s.name, icon: s.icon, tone: s.tone, photo: PHOTOS[s.slug],
+  lines: HEADLINES[s.slug], sub: s.tagline,
+  cta1: [`Explore ${s.name}`, `/${s.slug}`], cta2: [`${s.short} projects`, `/projects?category=${s.slug}`]
+}));
 
 function useIsland(runwayRef, heroRef, canvasRef) {
   useEffect(() => {
@@ -29,7 +36,7 @@ function useIsland(runwayRef, heroRef, canvasRef) {
     const INNER = [300, 640]; // a point deep inside the island (wide southern hills)
     const CENTRE = [W / 2, H / 2];
     const LINE = "#111111";
-    let FILL = getComputedStyle(document.documentElement).getPropertyValue("--island").trim() || "#F5B800";
+    const FILL = getComputedStyle(document.documentElement).getPropertyValue("--island").trim() || "#FFED0E";
 
     const ctx = canvas.getContext("2d");
     const copy = hero.querySelector(".hero__content");
@@ -96,16 +103,13 @@ function useIsland(runwayRef, heroRef, canvasRef) {
       last = -1; draw();
     }
     const request = () => { if (!queued) { queued = true; raf = requestAnimationFrame(draw); } };
-    const repaint = () => { FILL = getComputedStyle(document.documentElement).getPropertyValue("--island").trim() || FILL; last = -1; request(); };
     addEventListener("scroll", request, { passive: true });
     addEventListener("resize", size);
-    addEventListener("dpj-palette", repaint);
     size();
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("scroll", request);
       removeEventListener("resize", size);
-      removeEventListener("dpj-palette", repaint);
       runway.classList.remove("is-live");
     };
   }, [runwayRef, heroRef, canvasRef]);
@@ -132,7 +136,7 @@ export default function HomeHero() {
       <section className={`hero on-dark${ready ? " is-ready" : ""}`} ref={hero} aria-roledescription="carousel" aria-label="Highlights">
         <div className="hero__grid"></div>
         <div className="hero__media">
-          {slides.map((sl, i) => <Ph key={i} label={`Hero video / photo · slide ${i + 1}`} tone={sl.tone} className={i === cur ? "is-active" : ""} data-i={i} />)}
+          {slides.map((sl, i) => <Ph key={i} label={`${sl.photo} · hero banner · slide ${i + 1}`} tone={sl.tone} className={i === cur ? "is-active" : ""} data-i={i} />)}
         </div>
         <canvas className="hero__mask" ref={canvas} aria-hidden="true"></canvas>
         <div className="hero__final" aria-hidden="true">
@@ -148,11 +152,11 @@ export default function HomeHero() {
         </div>
         <div className="hero__edge"></div>
         <div className="hero__badge" aria-hidden="true">
-          <svg className="ring" viewBox="0 0 152 152"><defs><path id="c" d="M76 76m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" /></defs><text fontFamily="Inter" fontSize="10.5" fontWeight="600" letterSpacing="3.4" fill="#F5B800"><textPath href="#c">DPJ GROUP OF COMPANIES · SINCE 1960 ·</textPath></text></svg>
+          <svg className="ring" viewBox="0 0 152 152"><defs><path id="c" d="M76 76m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" /></defs><text fontFamily="Inter" fontSize="10.5" fontWeight="600" letterSpacing="3.4" fill="#FFED0E"><textPath href="#c">DPJ GROUP OF COMPANIES · SINCE 1960 ·</textPath></text></svg>
           <div><b>60+</b><small>Years</small></div>
         </div>
         <div className="hero__content"><div className="container"><div className="hero__copy">
-          <p className="eyebrow">DPJ Group of Companies</p>
+          <p className="eyebrow">{s.eyebrow}</p>
           <h1>{s.lines.map((l, i) => <span className="line" key={cur + "-" + i}><span style={{ "--l": i }} dangerouslySetInnerHTML={{ __html: l }} /></span>)}</h1>
           <p className="lead">{s.sub}</p>
           <div className="hero__actions">
@@ -164,7 +168,7 @@ export default function HomeHero() {
         <div className="container"><div className="hero__tabs" role="tablist">
           {slides.map((sl, i) => (
             <button key={i} className={`hero__tab${i === cur && ready ? " is-active" : ""}`} role="tab" aria-selected={i === cur} onClick={() => setCur(i)}>
-              <b><Icon name={TAB_ICONS[i]} />{sl.tab}</b>
+              <b><Icon name={sl.icon} />{sl.tab}</b>
             </button>
           ))}
         </div></div>

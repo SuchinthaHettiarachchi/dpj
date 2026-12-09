@@ -92,7 +92,7 @@ th, td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--color-bo
 .ph::after { /* skyline silhouette */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: -1; opacity: .5;
   background: linear-gradient(to top, rgba(0,0,0,.55), transparent),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.45' d='M0 120V70h30V40h24v30h18V20h30v100h10V55h40V30h6V10h4v20h6v90h16V60h34v60h12V35h28v85h20V50h44v70h14V80h40v40z'/%3E%3Cpath stroke='%23F5B800' stroke-width='2' fill='none' d='M300 120V8M300 8h70M300 8l-22 0M352 8v18'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.45' d='M0 120V70h30V40h24v30h18V20h30v100h10V55h40V30h6V10h4v20h6v90h16V60h34v60h12V35h28v85h20V50h44v70h14V80h40v40z'/%3E%3Cpath stroke='%23FFED0E' stroke-width='2' fill='none' d='M300 120V8M300 8h70M300 8l-22 0M352 8v18'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
 }
 .ph[data-tone="steel"] { --ph-bg: linear-gradient(135deg, #3f6f97, #1c3a55); }
 .ph[data-tone="sand"]  { --ph-bg: linear-gradient(135deg, #cdbfa6, #8a7a60); }

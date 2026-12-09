@@ -1,6 +1,6 @@
 import { Montserrat } from "next/font/google";
 import Nav from "@/components/Nav";
-import { Effects, WhatsApp, PalettePicker } from "@/components/SiteEffects";
+import { Effects, WhatsApp } from "@/components/SiteEffects";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components.css";
@@ -21,20 +21,13 @@ export const metadata = {
 };
 export const viewport = { themeColor: "#141414" };
 
-/* Applies the saved (or ?palette=) colour palette before first paint, so there is no flash */
-const paletteScript = `try{document.documentElement.dataset.palette=new URLSearchParams(location.search).get("palette")||localStorage.getItem("dpj-palette")||"navy"}catch(e){document.documentElement.dataset.palette="navy"}`;
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={montserrat.variable} data-palette="navy" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
-      </head>
+    <html lang="en" className={montserrat.variable} data-scroll-behavior="smooth">
       <body>
         <Nav />
         {children}
         <WhatsApp />
-        <PalettePicker />
         <Effects />
       </body>
     </html>

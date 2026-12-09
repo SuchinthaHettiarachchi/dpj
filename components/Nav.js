@@ -15,8 +15,7 @@ const NAV = [
     ["/our-story", "Our Story & Legacy"],
     ["/chairmans-message", "Chairman's Message"],
     ["/board-of-directors", "Board of Directors"],
-    ["/vision-mission-values", "Vision & Mission, Values"],
-    ["/group-overview", "Group Overview"]] }
+    ["/vision-mission-values", "Vision & Mission, Values"]] }
 ];
 
 const sectionOf = p => {

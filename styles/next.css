@@ -1,5 +1,4 @@
 /* Next.js port additions */
-.capture .palette { display: none; }
 @media (max-width: 1023px) { #chairGrid { grid-template-columns: 1fr !important; gap: 48px !important; } .chair-card { position: static; max-width: 420px; } }
 
 /* Subsidiary pages: registration strip, crane fleet list, GB Industrial partner block */
@@ -20,3 +19,22 @@
 .stat-block .stat { white-space: nowrap; }
 .stat-block .stat .unit { font-size: .5em; margin-left: .2em; }
 .partner h2 + p { margin-top: 20px; }
+
+/* Logo (traced from DPJ's supplied logo): bigger in the navbar, a little smaller on phones */
+.logo__mark { width: 84px; height: 62px; }
+@media (max-width: 639px) { .logo__mark { width: 68px; height: 50px; } }
+
+/* Logo yellow is unreadable on white: the current-page crumb on light page headers stays ink */
+.contact2 .crumbs [aria-current], .chair-hero .crumbs [aria-current], .article-hero .crumbs [aria-current] { color: var(--ink-900); }
+
+/* Page transition (app/template.js): content fades and rises in; after a click between pages
+   a navy panel with the logo lifts away. Basic version, easy to tune or swap later. */
+.pt-page { animation: ptIn 600ms var(--ease) both; }
+@keyframes ptIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.pt-curtain { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--ink-950); pointer-events: none; animation: ptLift 900ms cubic-bezier(.76, 0, .24, 1) both; }
+.pt-curtain img { width: 110px; height: auto; animation: ptLogo 900ms var(--ease) both; }
+@keyframes ptLift { 0%, 25% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+@keyframes ptLogo { 0% { opacity: 0; transform: scale(.9); } 20% { opacity: 1; transform: none; } 45% { opacity: 1; } 70%, 100% { opacity: 0; transform: translateY(-24px); } }
+@media (prefers-reduced-motion: reduce) { .pt-page { animation: none; } .pt-curtain { display: none; } }
+.capture .pt-page { animation: none; }
+.capture .pt-curtain { display: none; }

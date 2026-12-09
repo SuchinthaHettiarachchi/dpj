@@ -148,7 +148,7 @@ export function Logo() {
   return (
     <Link className="logo" href="/" aria-label="DPJ Group home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="logo__mark" src="/assets/img/dpj-logo.svg" alt="" width="70" height="42" />
+      <img className="logo__mark" src="/assets/img/dpj-logo.svg" alt="" width="84" height="62" />
       <span className="logo__text"><b>DPJ Group</b><small>of Companies</small></span>
     </Link>
   );

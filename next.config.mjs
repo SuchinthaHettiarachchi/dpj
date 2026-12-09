@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const pages = ["blog", "news", "projects", "careers", "contact", "our-story", "chairmans-message", "board-of-directors", "vision-mission-values", "group-overview", "privacy-policy", "construction", "piling", "transport", "steel"];
+const pages = ["blog", "news", "projects", "careers", "contact", "our-story", "chairmans-message", "board-of-directors", "vision-mission-values", "privacy-policy", "construction", "piling", "transport", "steel"];
 
 const nextConfig = {
   agentRules: false,
