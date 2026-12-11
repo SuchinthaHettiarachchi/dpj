@@ -8,6 +8,7 @@ import "@/styles/layout.css";
 import "@/styles/pages.css";
 import "@/styles/theme.css";
 import "@/styles/next.css";
+import "@/styles/motion.css";
 
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
 

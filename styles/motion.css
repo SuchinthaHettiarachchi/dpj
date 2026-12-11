@@ -1,0 +1,117 @@
+/* Extra motion layer (Dec 2026: "add animation throughout the site").
+   Builds on base/theme reveals: icons pop in, eyebrows wipe in, lists and fact blocks stagger,
+   buttons get a light sweep, cards tilt slightly toward the pointer. All off under reduced motion
+   and ?capture. */
+
+/* Title icons (Icons8 micro icons in front of headings) pop in after their block appears */
+[data-reveal] .ttl > svg, [data-reveal].ttl > svg,
+[data-reveal] .cap__ico, [data-reveal].service .cap__ico, [data-reveal].value .cap__ico {
+  scale: .3; rotate: -25deg; opacity: 0;
+  transition: scale 600ms cubic-bezier(.34, 1.56, .64, 1), rotate 600ms cubic-bezier(.34, 1.56, .64, 1), opacity 300ms ease, transform 400ms var(--ease), background-color 200ms ease, border-color 200ms ease;
+  transition-delay: calc(var(--i, 0) * 80ms + 250ms);
+}
+[data-reveal].is-in .ttl > svg, [data-reveal].is-in.ttl > svg,
+[data-reveal].is-in .cap__ico, [data-reveal].is-in.service .cap__ico, [data-reveal].is-in.value .cap__ico { scale: 1; rotate: 0deg; opacity: 1; }
+
+/* Eyebrows wipe in from the left */
+.eyebrow[data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path 800ms var(--ease), opacity 700ms var(--ease), transform 900ms var(--ease), filter 700ms var(--ease); }
+.eyebrow[data-reveal].is-in { clip-path: inset(0 0 0 0); }
+.section-head--center .eyebrow[data-reveal], .hero .eyebrow[data-reveal] { clip-path: inset(0 50% 0 50%); }
+.section-head--center .eyebrow[data-reveal].is-in, .hero .eyebrow[data-reveal].is-in { clip-path: inset(0 0 0 0); }
+
+/* Lists, fact blocks and table rows: items slide in one after another */
+.m-list > * { opacity: 0; translate: -14px 0; transition: opacity 600ms var(--ease), translate 700ms var(--ease); transition-delay: calc(var(--k, 0) * 70ms + 100ms); }
+.m-list.in-view > * { opacity: 1; translate: 0 0; }
+
+/* Stat numbers: a yellow rule draws under each figure */
+.stat-block { position: relative; }
+.stat-block::after {
+  content: ""; position: absolute; left: 0; bottom: -10px; height: 3px; width: 48px; background: var(--color-accent);
+  transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease) 400ms;
+}
+.stat-block.is-in::after, .is-in .stat-block::after { transform: scaleX(1); }
+.on-dark .stat-block::after { background: var(--gold-400); }
+
+/* Buttons: a soft light sweep on hover */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+  translate: -120% 0; transition: translate 700ms var(--ease);
+}
+.btn:hover::after { translate: 120% 0; }
+.btn:active { scale: .97; }
+
+/* Cards tilt a little toward the pointer (set by lib/motion.js) */
+.tilt.is-tilting { transition: transform 120ms linear, box-shadow var(--t-med) var(--ease) !important; }
+
+/* Breadcrumbs and page-hero copy ease in on load */
+.page-hero .crumbs, .sub-hero .crumbs, .chair-hero .crumbs, .article-hero .crumbs, .pd-hero .crumbs { animation: mFadeUp 700ms var(--ease) both 150ms; }
+.page-hero .lead, .sub-hero .lead, .article-hero .lead { animation: mFadeUp 800ms var(--ease) both 500ms; }
+.tag { animation: mPop 500ms cubic-bezier(.34, 1.56, .64, 1) both 300ms; }
+@keyframes mFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes mPop { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+
+/* Section separators: dark sections fade their background in as they arrive */
+.section--dark { transition: background-color 900ms var(--ease); }
+
+/* Footer: social icons tilt on hover */
+.fcard .socials a { transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.fcard .socials a:hover { transform: translateY(-3px) rotate(-6deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .ttl > svg, [data-reveal].ttl > svg, [data-reveal] .cap__ico, .eyebrow[data-reveal], .m-list > *,
+  .stat-block::after, .btn::after, .tilt, .page-hero .crumbs, .sub-hero .crumbs, .chair-hero .crumbs, .article-hero .crumbs, .pd-hero .crumbs,
+  .page-hero .lead, .sub-hero .lead, .article-hero .lead, .tag {
+    animation: none !important; transition: none !important; clip-path: none !important; scale: none !important; rotate: none !important; translate: none !important; opacity: 1 !important;
+  }
+  .stat-block::after { transform: scaleX(1); }
+}
+.capture [data-reveal] .ttl > svg, .capture [data-reveal] .cap__ico, .capture .eyebrow[data-reveal], .capture .m-list > * {
+  clip-path: none !important; scale: none !important; rotate: none !important; translate: none !important; opacity: 1 !important; transition: none !important;
+}
+.capture .stat-block::after { transform: scaleX(1); transition: none; }
+
+/* ── Advanced layer (lib/fx.js): subtle but deliberate ─────────────────── */
+
+/* Photos lean with scroll speed and settle when the page stops */
+.pcard__media, .post .zoom, .gallery button { transform: skewY(var(--fx-skew, 0deg)); transform-origin: center; will-change: transform; }
+
+/* Follow cursor: thin ring that trails the pointer (desktop only) */
+.fx-cursor {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  width: 0; height: 0; opacity: 0; transition: opacity 300ms ease;
+}
+.fx-cursor.is-on { opacity: 1; }
+.fx-cursor::before, .fx-cursor span {
+  position: absolute; left: 0; top: 0; translate: -50% -50%; border-radius: 50%;
+}
+.fx-cursor::before {
+  content: ""; width: 34px; height: 34px; border: 1.5px solid rgba(11, 26, 51, .45);
+  transition: width 350ms var(--ease), height 350ms var(--ease), background-color 350ms var(--ease), border-color 350ms var(--ease), scale 200ms var(--ease);
+}
+.fx-cursor.is-dark::before { border-color: rgba(255, 255, 255, .55); }
+.fx-cursor.is-link::before { width: 54px; height: 54px; background: rgba(255, 237, 14, .14); border-color: rgba(255, 237, 14, .9); }
+.fx-cursor.is-card::before { width: 86px; height: 86px; background: var(--gold-400); border-color: var(--gold-400); }
+.fx-cursor.is-down::before { scale: .85; }
+.fx-cursor span {
+  display: grid; place-items: center; width: 86px; height: 86px;
+  font: 700 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-950);
+  opacity: 0; scale: .6; transition: opacity 250ms var(--ease), scale 350ms var(--ease);
+}
+.fx-cursor.is-card span { opacity: 1; scale: 1; }
+
+/* Magnetic buttons: they drift toward the pointer, then spring back */
+.fx-fine .btn--lg, .fx-fine .icon-btn, .fx-fine .socials a, .fx-fine .wa, .fx-fine .nav .btn { transition: translate 500ms cubic-bezier(.34, 1.56, .64, 1), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), scale 150ms ease; }
+.fx-fine .is-magnet { transition: translate 120ms linear, background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), scale 150ms ease !important; }
+
+/* Spotlight: a soft logo-yellow glow follows the pointer across cards */
+.fx-fine :is(.service, .value, .dcard, .cta-card, .titleblock > div) {
+  background-image: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 237, 14, .13), transparent 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard__media, .post .zoom, .gallery button { transform: none !important; }
+  .fx-cursor { display: none; }
+}
+.capture .pcard__media, .capture .post .zoom, .capture .gallery button { transform: none !important; }

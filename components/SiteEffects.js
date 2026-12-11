@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { observe, bindScrollEffects, refreshScrollEffects } from "@/lib/motion";
+import { bindFx, resetScroll } from "@/lib/fx";
 import DPJ from "@/lib/data";
 import { Icon } from "./ui";
 
@@ -10,7 +11,8 @@ export function Effects() {
   const pathname = usePathname();
   useEffect(() => {
     if (new URLSearchParams(location.search).has("capture")) document.documentElement.classList.add("capture");
-    const id = requestAnimationFrame(() => { observe(document); bindScrollEffects(); refreshScrollEffects(); });
+    resetScroll();
+    const id = requestAnimationFrame(() => { observe(document); bindScrollEffects(); bindFx(); refreshScrollEffects(); });
     return () => cancelAnimationFrame(id);
   }, [pathname]);
   return null;
