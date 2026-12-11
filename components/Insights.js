@@ -19,13 +19,6 @@ export function postsOf(type) {
   return [...all, ...extra];
 }
 
-const Share = ({ label, cls }) => (
-  <span className="share" style={cls}>
-    <span className="caption">{label}</span>
-    {["facebook", "linkedin"].map(s => <a key={s} className="icon-btn" href="#" aria-label={`Share on ${s}`}><Icon name={s} /></a>)}
-  </span>
-);
-
 export function InsightsList({ type, state }) {
   const meta = META[type], posts = postsOf(type);
   const [feat, ...rest] = posts;
@@ -88,7 +81,6 @@ export function InsightsPost({ type, slug }) {
             <div className="post__meta" style={{ marginTop: 8 }}><span className={`tag ${meta.tag}`}>{p.topic}</span><time dateTime={p.date}>{fmtDate(p.date)}</time></div>
             <h1>{p.title}</h1>
             <div className="meta"><span>By DPJ Group</span><span>·</span><span>4 min read</span>
-              <span className="share" style={{ marginLeft: "auto" }}><span className="caption">Share</span>{["facebook", "linkedin"].map(s => <a key={s} className="icon-btn" href="#" aria-label={`Share on ${s}`}><Icon name={s} /></a>)}<button className="icon-btn" aria-label="Copy link"><Icon name="route" /></button></span>
             </div>
           </div></div>
             <div className="container"><div style={{ maxWidth: 1120, margin: "0 auto" }}><Ph label="Primary image · 21:9" tone={p.tone} seed={p.slug} /></div></div>
@@ -105,7 +97,6 @@ export function InsightsPost({ type, slug }) {
             <div className="gallery-2"><Ph label="Gallery image 1" tone="sand" seed={p.slug} /><Ph label="Gallery image 2" tone="terra" seed={p.slug} /></div>
             <div className="article-foot">
               <Link className="btn btn--outline" href={meta.list}><Icon name="arrowLeft" /> Back to {meta.title}</Link>
-              <Share label="Share this" />
             </div>
           </div></div>
         </article>

@@ -40,25 +40,27 @@ const big = l => /hero|21:9|featured|cover|banner/i.test(l || "");
 
 /* label: what the photo should show (also picks the stock pool); seed: varies the photo between
    cards that share a label. The pick is deterministic so server and browser render the same image. */
-export function Ph({ label = "", tone = "ink", ratio, seed = "", className = "", ...rest }) {
+/* `photo` is an image uploaded in the CMS ({ url, alt, sizes }); without one, a stock placeholder is used */
+export function Ph({ label = "", tone = "ink", ratio, seed = "", className = "", photo, ...rest }) {
   const k = kindOf(label), pool = POOLS[k], slide = /slide (\d)/.exec(label);
   const i = slide ? (+slide[1] - 1) % pool.length : hash(label + "|" + seed) % pool.length;
   const isBig = big(label);
   const base = `https://images.unsplash.com/photo-${pool[i]}?auto=format&fit=crop&q=70`;
   const widths = isBig ? [800, 1200, 1600, 2200] : [500, 900, 1300];
   const first = isBig && !/slide [2-9]/.test(label);
+  const own = photo && [photo.sizes?.card, photo.sizes?.hero, { url: photo.url, width: photo.width }].filter(s => s?.url && s.width);
   return (
     <div className={`ph ${className}`.trim()} data-kind={/archive|early/i.test(label) ? "archive" : k} data-tone={tone} style={ratio ? { "--ratio": ratio } : undefined} {...rest}>
       {/* eslint-disable-next-line @next/next/no-img-element -- remote stock placeholders, swapped for DPJ photos later */}
       <img
-        src={`${base}&w=${isBig ? 1600 : 900}`}
-        srcSet={widths.map(w => `${base}&w=${w} ${w}w`).join(", ")}
+        src={photo ? photo.url : `${base}&w=${isBig ? 1600 : 900}`}
+        srcSet={photo ? (own.length ? own.map(s => `${s.url} ${s.width}w`).join(", ") : undefined) : widths.map(w => `${base}&w=${w} ${w}w`).join(", ")}
         sizes={isBig ? "100vw" : "(max-width: 640px) 100vw, 50vw"}
-        alt=""
+        alt={photo?.alt || ""}
         {...(first ? { fetchPriority: "high" } : { loading: "lazy" })}
         decoding="async"
       />
-      <span className="ph-label">{label}</span>
+      {photo ? null : <span className="ph-label">{label}</span>}
     </div>
   );
 }
@@ -90,7 +92,7 @@ export function ProjectCard({ p, i = 0, hidden, out }) {
   const s = subOf(p.sub);
   return (
     <Link className={`pcard pcard--plain${hidden ? " is-hidden" : ""}${out ? " is-out" : ""}`} href={`/projects/${p.slug}`} data-sub={p.sub} data-reveal="" style={{ "--i": i % 3 }}>
-      <div className="pcard__media"><Ph label={`Project photo · ${s.short}`} tone={p.tone} seed={p.slug} /></div>
+      <div className="pcard__media"><Ph label={`Project photo · ${s.short}`} tone={p.tone} seed={p.slug} photo={p.cover} /></div>
       <div className="pcard__meta">
         <span className="ttl"><Icon name={s.icon} /><span>{s.short}</span></span>
         <span className="pcard__status" data-status={p.status.toLowerCase()}>{p.status}</span>
@@ -151,16 +153,6 @@ export function Logo() {
       <img className="logo__mark" src="/assets/img/dpj-logo.svg" alt="" width="84" height="62" />
       <span className="logo__text"><b>DPJ Group</b><small>of Companies</small></span>
     </Link>
-  );
-}
-
-export function Socials({ className = "" }) {
-  return (
-    <div className={`socials ${className}`.trim()}>
-      {["facebook", "linkedin", "instagram", "youtube"].map(s => (
-        <a key={s} href="#" aria-label={`DPJ Group on ${s[0].toUpperCase() + s.slice(1)}`}><Icon name={s} /></a>
-      ))}
-    </div>
   );
 }
 

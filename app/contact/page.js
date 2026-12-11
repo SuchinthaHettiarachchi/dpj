@@ -44,9 +44,6 @@ export default async function Contact({ searchParams }) {
             <div><h3 className="cdir__title">Email</h3><dl className="cdir">
               {emails.map(([l, k]) => <div key={k}><dt><span className="mi"><Icon name="mail" /></span>{l}</dt><dd><a href={`mailto:${C.emails[k]}`}>{C.emails[k]}</a></dd></div>)}
             </dl></div>
-            <div><h3 className="cdir__title">Social media</h3><ul className="cdir__social">
-              {[["Facebook", "facebook"], ["LinkedIn", "linkedin"], ["Instagram", "instagram"], ["YouTube", "youtube"]].map(([l, ic]) => <li key={ic}><a href="#"><Icon name={ic} /><span>{l}</span></a></li>)}
-            </ul></div>
           </div>
         </div></section>
       </main>

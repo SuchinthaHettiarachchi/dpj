@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import DPJ from "@/lib/data";
-import { Icon, Logo, Socials } from "./ui";
+import { Icon, Logo } from "./ui";
 
 const NAV = [
   { key: "subsidiaries", label: "Subsidiaries", wide: true, items: DPJ.subsidiaries.map(s => [`/${s.slug}`, s.short]) },
@@ -110,7 +110,7 @@ export default function Nav() {
               ))}
             </ul>
           </div>
-          <div className="drawer__foot"><Link className="btn" href="/contact">Contact us <Icon name="arrow" /></Link><Socials /></div>
+          <div className="drawer__foot"><Link className="btn" href="/contact">Contact us <Icon name="arrow" /></Link></div>
         </aside>
       </div>
     </>

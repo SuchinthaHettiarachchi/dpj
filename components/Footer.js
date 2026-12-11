@@ -1,7 +1,7 @@
 /* Footer: call-to-action card + full-width footer card with map (client reference, 26 Nov).
    cta={false} hides the call to action; otherwise pass { title, text, primary: [label, href], secondary }. */
 import DPJ from "@/lib/data";
-import { A, Icon, Logo, Socials, Todo, tel } from "./ui";
+import { A, Icon, Logo, Todo, tel } from "./ui";
 
 const CTA_DEFAULT = { title: "Ready to start your project?", text: "Tell us what you are planning and the right DPJ company will get back to you.", primary: ["Contact us", "/contact"] };
 
@@ -25,7 +25,7 @@ export default function Footer({ cta = {} }) {
       <div className="fpanel"><div className="container">
         <div className="fcard">
           <div className="fcard__top">
-            <div className="fcard__brand"><Logo /><p>A family-owned Sri Lankan group working in construction, piling, transport and steel since 1960.</p><Socials className="socials--plain" /></div>
+            <div className="fcard__brand"><Logo /><p>A family-owned Sri Lankan group working in construction, piling, transport and steel since 1960.</p></div>
             <div className="fcard__cols">
               <div><h6>Quick links</h6><ul>
                 <li><A href="/our-story">About Us</A></li><li><A href="/projects">Projects</A></li><li><A href="/blog">Insights</A></li><li><A href="/careers">Careers</A></li><li><A href="/contact">Contact</A></li>
