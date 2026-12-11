@@ -77,30 +77,6 @@
 /* Photos lean with scroll speed and settle when the page stops */
 .pcard__media, .post .zoom, .gallery button { transform: skewY(var(--fx-skew, 0deg)); transform-origin: center; will-change: transform; }
 
-/* Follow cursor: thin ring that trails the pointer (desktop only) */
-.fx-cursor {
-  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
-  width: 0; height: 0; opacity: 0; transition: opacity 300ms ease;
-}
-.fx-cursor.is-on { opacity: 1; }
-.fx-cursor::before, .fx-cursor span {
-  position: absolute; left: 0; top: 0; translate: -50% -50%; border-radius: 50%;
-}
-.fx-cursor::before {
-  content: ""; width: 34px; height: 34px; border: 1.5px solid rgba(11, 26, 51, .45);
-  transition: width 350ms var(--ease), height 350ms var(--ease), background-color 350ms var(--ease), border-color 350ms var(--ease), scale 200ms var(--ease);
-}
-.fx-cursor.is-dark::before { border-color: rgba(255, 255, 255, .55); }
-.fx-cursor.is-link::before { width: 54px; height: 54px; background: rgba(255, 237, 14, .14); border-color: rgba(255, 237, 14, .9); }
-.fx-cursor.is-card::before { width: 86px; height: 86px; background: var(--gold-400); border-color: var(--gold-400); }
-.fx-cursor.is-down::before { scale: .85; }
-.fx-cursor span {
-  display: grid; place-items: center; width: 86px; height: 86px;
-  font: 700 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-950);
-  opacity: 0; scale: .6; transition: opacity 250ms var(--ease), scale 350ms var(--ease);
-}
-.fx-cursor.is-card span { opacity: 1; scale: 1; }
-
 /* Magnetic buttons: they drift toward the pointer, then spring back */
 .fx-fine .btn--lg, .fx-fine .icon-btn, .fx-fine .socials a, .fx-fine .wa, .fx-fine .nav .btn { transition: translate 500ms cubic-bezier(.34, 1.56, .64, 1), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), scale 150ms ease; }
 .fx-fine .is-magnet { transition: translate 120ms linear, background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), scale 150ms ease !important; }
@@ -112,6 +88,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pcard__media, .post .zoom, .gallery button { transform: none !important; }
-  .fx-cursor { display: none; }
 }
 .capture .pcard__media, .capture .post .zoom, .capture .gallery button { transform: none !important; }
