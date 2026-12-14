@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { Timeline } from "@/components/Spy";
 import { PageHero, Ph, StatBlock, Todo } from "@/components/ui";
 
-export const metadata = { title: "Our Story Since 1960", description: "From one vehicle carrying port cargo in 1960 to four specialist companies: the history of the DP Jayasinghe Group of Companies, Sri Lanka." };
+export const metadata = { title: { absolute: "Our Story: Building Sri Lanka Since 1960 | DPJ Group" }, description: "From one vehicle at the Colombo Port in 1960 to four companies in piling, construction, crane hire and steel. The story of the DP Jayasinghe Group." };
 
 const milestones = [
   ["1960", "The Group is founded", "Deshabandu D.P. Jayasinghe starts a transport company with one vehicle carrying cargo from the Colombo Port.", ["Archive · first DPJ vehicle", "sand"]],
@@ -22,7 +22,7 @@ export default function OurStory() {
   return (
     <>
       <main>
-        <PageHero crumbs={[["About Us"], ["Our Story & Legacy"]]} title="Our Story & Legacy" lead="From one vehicle at the Colombo Port in 1960 to the DP Jayasinghe Group of Companies." bg="construction site" />
+        <PageHero crumbs={[["About Us"], ["Our Story & Legacy"]]} title="Building Sri Lanka since 1960" lead="From one vehicle at the Colombo Port in 1960 to the DP Jayasinghe Group of Companies." bg="construction site" />
 
         {/* Where it began */}
         <section className="section"><div className="container split">
@@ -45,7 +45,7 @@ export default function OurStory() {
           <div>
             <p className="eyebrow" data-reveal="">Our founder</p>
             <h2 data-reveal="" style={{ "--i": 1 }}>Deshabandu D.P. Jayasinghe</h2>
-            <p className="dcard__role" style={{ fontSize: 16, margin: "12px 0 24px" }} data-reveal="">Founder, DP Jayasinghe Group of Companies · 1960</p>
+            <p className="dcard__role t-body" style={{ margin: "12px 0 24px" }} data-reveal="">Founder, DP Jayasinghe Group of Companies · 1960</p>
             <p data-reveal="">Deshabandu D.P. Jayasinghe founded the Group in 1960 as a transport company, with one vehicle and the Colombo Port as his first place of work.</p>
             <p data-reveal="">From that start he built a family-owned group spanning transport, heavy machinery, construction, logistics and property. All four DPJ companies grew from the business he started.</p>
           </div>
@@ -68,10 +68,10 @@ export default function OurStory() {
         <section className="section section--dark on-dark"><div className="container">
           <div className="section-head"><div><p className="eyebrow">Our legacy in numbers</p><h2>Six decades in numbers</h2></div></div>
           <div className="grid grid-4">
-            <StatBlock n="1960" suffix={null} label="Year the Group was founded" />
-            <StatBlock n="4" label="Specialist companies" i={1} />
-            <StatBlock n="11" label="BAUER piling rigs" i={2} />
-            <StatBlock n="200" suffix="+" label="Piling engineers and specialists" i={3} />
+            <StatBlock icon="calendar" n="1960" suffix={null} label="Year the Group was founded" />
+            <StatBlock icon="building" n="4" suffix=" companies" label="Specialist companies in one group" i={1} />
+            <StatBlock icon="piling" n="11" suffix=" rigs" label="BAUER piling rigs" i={2} />
+            <StatBlock icon="hardhat" n="200" suffix="+" label="Piling engineers and specialists" i={3} />
           </div>
         </div></section>
       </main>
