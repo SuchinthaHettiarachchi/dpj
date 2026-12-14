@@ -2,7 +2,7 @@ import DPJ, { subOf } from "@/lib/data";
 import Footer from "@/components/Footer";
 import { Icon, PageHero, fmtDate } from "@/components/ui";
 
-export const metadata = { title: "Careers", description: "Open positions across DPJ Construction, Piling, Transport and Steel." };
+export const metadata = { title: { absolute: "Construction Jobs in Sri Lanka | Careers at DPJ Group" }, description: "Civil engineering, piling, crane and site jobs in Colombo and across Sri Lanka. Join a family-run group with 60+ years in construction. See open roles." };
 
 const perks = [["trend", "Grow with us", "Training, mentoring and clear paths from site roles to leadership."], ["shield", "Safe sites", "Modern equipment and safety training for everyone on site."], ["users", "Family-run", "Directors visit sites regularly and know their crews."], ["award", "Large projects", "Expressways, bridges, hospitals and port works."]];
 
@@ -13,7 +13,7 @@ export default async function Careers({ searchParams }) {
   return (
     <>
       <main>
-        <PageHero crumbs={[["Careers"]]} title="Build your career with DPJ" lead="Site, engineering and office roles across DPJ Construction, Piling, Transport and Steel." bg="team on site" />
+        <PageHero crumbs={[["Careers"]]} eyebrow="Build your career with DPJ" title="Construction and engineering careers in Sri Lanka" lead="Site, engineering and office roles across DPJ Construction, Piling, Transport and Steel." bg="team on site" />
 
         <section className="section section--subtle"><div className="container">
           <div className="section-head"><div><p className="eyebrow" data-reveal="">Why DPJ</p><h2 data-reveal="" style={{ "--i": 1 }}>Working at DPJ</h2></div></div>
@@ -31,11 +31,11 @@ export default async function Careers({ searchParams }) {
                     <span className="tag" data-sub={j.sub}>{subOf(j.sub).short}</span><h4 style={{ marginTop: 12 }}>{j.title}</h4>
                     <div className="job__meta"><span><Icon name="pin" />{j.location}</span><span><Icon name="briefcase" />{j.type}</span><span><Icon name="clock" />Closes {fmtDate(j.closing)}</span></div>
                   </div>
-                  <time className="job__date" dateTime={j.date}>Posted {fmtDate(j.date)}</time>
+                  <time className="job__date date" dateTime={j.date}>Posted {fmtDate(j.date)}</time>
                   <span className="job__toggle" aria-hidden="true"><Icon name="plus" /></span>
                 </summary>
                 <div className="job__body">
-                  <div><h6 style={{ marginBottom: 8 }}>About the role</h6><p style={{ fontSize: 16 }}>{j.text}</p></div>
+                  <div><h6 style={{ marginBottom: 8 }}>About the role</h6><p>{j.text}</p></div>
                   <a className="btn btn--lg" href={`mailto:${careers}?subject=${encodeURIComponent("Application: " + j.title)}`}>Apply via email <Icon name="arrow" /></a>
                 </div>
               </details>

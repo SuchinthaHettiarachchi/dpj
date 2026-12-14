@@ -2,7 +2,7 @@ import Footer from "@/components/Footer";
 import { Toc } from "@/components/Spy";
 import { Crumbs, Icon, Ph, Todo } from "@/components/ui";
 
-export const metadata = { title: "Privacy Policy", description: "How DPJ Group collects, uses and protects your personal information." };
+export const metadata = { title: { absolute: "Privacy Policy | DPJ Group" }, description: "How DPJ Group collects, uses and protects your personal information." };
 
 const S = [
   ["Who we are", "DPJ Group of Companies and its subsidiaries (DPJ Construction, DPJ Piling, DPJ Transport and DPJ Steel) are responsible for the personal information collected through this website."],
@@ -26,7 +26,7 @@ export default function Privacy() {
           <div className="container">
             <Crumbs items={[["Privacy Policy"]]} />
             <h1>Privacy Policy</h1>
-            <p className="lead">Last updated: <time dateTime="2026-11-22" style={{ color: "inherit", fontSize: "inherit", letterSpacing: 0, textTransform: "none" }}>22 November 2026</time></p>
+            <p className="lead">Last updated: <time dateTime="2026-11-22">22 November 2026</time></p>
           </div>
         </section>
         <section className="section"><div className="container legal">

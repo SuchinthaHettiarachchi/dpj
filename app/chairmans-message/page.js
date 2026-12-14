@@ -2,7 +2,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import { Crumbs, Icon, Ph, Todo } from "@/components/ui";
 
-export const metadata = { title: "Chairman's Message", description: "A message from the Chairman of DPJ Group of Companies." };
+export const metadata = { title: { absolute: "Chairman's Message | DPJ Group, Sri Lanka" }, description: "A message from D. Upali Jayasinghe, Chairman of the DP Jayasinghe Group, on six decades of construction, piling and engineering in Sri Lanka." };
 
 export default function ChairmansMessage() {
   return (
@@ -13,7 +13,7 @@ export default function ChairmansMessage() {
           <div className="chair-hero__text">
             <div>
               <Crumbs items={[["About Us"], ["Chairman's Message"]]} />
-              <p className="eyebrow" data-reveal="">Six decades of building Sri Lanka</p>
+              <p className="eyebrow" data-reveal="">D. Upali Jayasinghe, Chairman</p>
               <h1 data-reveal="" style={{ "--i": 1 }}>A message from our chairman</h1>
             </div>
             <div className="chair-hero__foot" data-reveal="" style={{ "--i": 2 }}>
@@ -26,7 +26,7 @@ export default function ChairmansMessage() {
         <section className="section" id="message"><div className="container" style={{ display: "grid", gridTemplateColumns: "340px 1fr", gap: 80 }} id="chairGrid">
           <aside className="chair-card" data-reveal="">
             <h3>D. Upali Jayasinghe</h3>
-            <p className="dcard__role" style={{ fontSize: 16, marginTop: 6 }}>Chairman and Managing Director, DPJ Group of Companies</p>
+            <p className="dcard__role t-body" style={{ marginTop: 6 }}>Chairman and Managing Director, DPJ Group of Companies</p>
             <ul>
               <li><Icon name="award" svg />BSc (Eng) Hons, University of Moratuwa</li>
               <li><Icon name="award" svg />Chartered Engineer (CEng), MIESL</li>

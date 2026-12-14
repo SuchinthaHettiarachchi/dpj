@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import { Crumbs, Icon, Todo, tel } from "@/components/ui";
 
-export const metadata = { title: "Contact", description: "Contact DPJ Group about investments, partnerships, careers or a project." };
+export const metadata = { title: { absolute: "Contact DPJ Group | Piling, Construction & Cranes, Colombo" }, description: "Request a quote or discuss a partnership in piling, construction, crane hire or steel buildings. DPJ Tower, 717 Baseline Road, Colombo 09, Sri Lanka." };
 
 export default async function Contact({ searchParams }) {
   const q = await searchParams;
@@ -16,8 +16,8 @@ export default async function Contact({ searchParams }) {
         <section className="contact2"><div className="container contact2__grid">
           <div className="contact2__main">
             <Crumbs items={[["Contact"]]} />
-            <h1>How can we help?</h1>
-            <p className="lead">Investments, partnerships, careers or a new project. Pick a topic and the right team will reply within two working days.</p>
+            <h1>Contact DPJ Group in Colombo</h1>
+            <p className="lead">How can we help? Investments, partnerships, careers or a new project. Pick a topic and the right team will reply within two working days.</p>
             <ul className="contact2__quick">
               {quick.map(([h, ic, l, ext]) => <li key={ic}><a href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}><Icon name={ic} /><span>{l}</span></a></li>)}
             </ul>

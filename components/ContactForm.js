@@ -90,7 +90,7 @@ export default function ContactForm({ state, type }) {
           <div className={`${cls("f-phone")} full`} id="f-phone"><label htmlFor="phone">Phone number *</label>
             <div className="phone"><select className="phone__cc" aria-label="Country code" disabled={sending}><option>LK +94</option><option>AU +61</option><option>UK +44</option><option>US +1</option><option>AE +971</option><option>IN +91</option></select><input className="input" id="phone" type="tel" name="phone" autoComplete="tel-national" placeholder="7X XXX XXXX" required disabled={sending} value={v.phone} onChange={e => update("phone", e.target.value)} /></div>
             <Err>Enter a phone number we can reach you on</Err></div>
-          <div className="field full" id="f-company"><label htmlFor="company">Company <span style={{ color: "var(--grey-600)", fontWeight: 400 }}>(optional)</span></label><input className="input" id="company" name="company" autoComplete="organization" placeholder="Company name" disabled={sending} value={v.company} onChange={e => update("company", e.target.value)} /></div>
+          <div className="field full" id="f-company"><label htmlFor="company">Company <span className="label__opt">(optional)</span></label><input className="input" id="company" name="company" autoComplete="organization" placeholder="Company name" disabled={sending} value={v.company} onChange={e => update("company", e.target.value)} /></div>
           <fieldset className={`${cls("f-type")} full`} style={{ border: 0, padding: 0, margin: 0 }} id="f-type">
             <legend className="label" style={{ marginBottom: 12 }}>What is your enquiry about? *</legend>
             <div className="seg seg--checks">

@@ -10,11 +10,12 @@ import "@/styles/theme.css";
 import "@/styles/next.css";
 import "@/styles/motion.css";
 
-const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
+// italic is loaded too, so the signature and <em> render true italics
+const montserrat = Montserrat({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-montserrat", display: "swap" });
 
-const description = "DPJ Group of Companies is a family-run Sri Lankan group made up of DPJ Construction, DPJ Piling, DPJ Transport and DPJ Steel.";
+const description = "Sri Lankan engineering group since 1960: piling, building construction, crane hire and pre-engineered steel buildings for local and international clients.";
 export const metadata = {
-  title: { default: "DPJ Group of Companies | Construction, Piling, Transport & Steel", template: "%s | DPJ Group of Companies" },
+  title: { default: "DPJ Group Sri Lanka | Piling, Construction, Cranes & Steel", template: "%s | DPJ Group" },
   description,
   robots: { index: false, follow: false }, // prototype: keep search engines out until launch
   icons: { icon: { url: "/assets/img/favicon.svg", type: "image/svg+xml" } },
