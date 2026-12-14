@@ -107,10 +107,10 @@ export function PostCard({ p, i = 0, tagText }) {
   const blog = p.type === "blog";
   return (
     <Link className="post" href={`/${blog ? "blog" : "news"}/${p.slug}`} data-reveal="" style={{ "--i": i % 3 }}>
-      <div className="zoom"><Ph label={`${p.topic} · photo`} tone={p.tone} seed={p.slug} /></div>
+      <div className="zoom"><Ph label={`${p.topic} · photo`} tone={p.tone} seed={p.slug} photo={p.cover} /></div>
       <div className="post__meta">
         <span className={`tag ${blog ? "tag--blog" : "tag--news"}`}>{tagText || (blog ? "Blog" : "News & CSR")}</span>
-        <time dateTime={p.date}>{fmtDate(p.date)}</time>
+        <time className="date" dateTime={p.date}>{fmtDate(p.date)}</time>
       </div>
       <h4>{p.title}</h4>
       <p>{words(p.text)}</p>
@@ -137,9 +137,10 @@ export function DirCard({ d: [role, focus, q], i, sub }) {
 }
 
 /* suffix === null shows n as written (years like 1960 should not count up or get a comma) */
-export function StatBlock({ n, suffix, label, i = 0 }) {
+export function StatBlock({ n, suffix, label, i = 0, icon }) {
   return (
-    <div className="stat-block" data-reveal="" style={{ "--i": i }}>
+    <div className={`stat-block${icon ? " stat-block--icon" : ""}`} data-reveal="" style={{ "--i": i }}>
+      {icon ? <span className="stat-block__ico"><Icon name={icon} /></span> : null}
       <div className="stat">{suffix === null ? <span>{n}</span> : <span data-count={n}>0</span>}{suffix ? <span className={/^\s/.test(suffix) ? "plus unit" : "plus"}>{suffix.trim()}</span> : null}</div>
       <p>{label}</p>
     </div>

@@ -4,16 +4,23 @@ import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
 import Testimonials from "@/components/home/Testimonials";
 import { Icon, Ph, PostCard, ProjectCard, StatBlock, Todo } from "@/components/ui";
+import { getFeaturedProjects, getHome, getPosts } from "@/lib/cms";
 
 const caps = [["building", "Commercial & public buildings", "Offices, hospitals, schools and civic buildings."], ["road", "Roads & bridges", "Expressways, interchanges and bridges."], ["piling", "Deep foundations", "Bored, driven and sheet piling."], ["beam", "Structural steel", "Fabrication, supply and erection."], ["truck", "Heavy haulage", "Plant, machinery and materials transport."], ["factory", "Industrial & logistics", "Factories, warehouses and yards."], ["home", "Residential", "Apartments and housing schemes."], ["hardhat", "Design & build", "One partner from concept to handover."]];
 const logos = [["ROAD", "DEV"], ["PORT", "CITY"], ["LANKA", "BUILD"], ["SIERRA", "CO"], ["MAGA", "ENG"], ["ACCESS", "LK"], ["CHEC", "INT"], ["HOLCIM", "X"]];
 
-export default function Home() {
-  const latest = [...DPJ.posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+export const metadata = {
+  title: { absolute: "No. 1 Construction & Engineering Group in Sri Lanka | DPJ Group" },
+  description: "Best Piling, building construction, crane hire and pre-engineered steel from one Sri Lankan group. Since 1960, trusted by L&T, CSCEC and TATA. Talk to us."
+};
+
+export default async function Home() {
+  const [home, featured, posts] = await Promise.all([getHome(), getFeaturedProjects(2), getPosts()]);
+  const latest = posts.slice(0, 3);
   return (
     <>
       <main>
-        <HomeHero />
+        <HomeHero banners={home.heroSlides} />
 
         {/* Our legacy */}
         <section id="legacy" className="split-bleed">
@@ -64,14 +71,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured projects (CMS: featured on Home) */}
+        {/* Featured projects (CMS): the newest 2 projects from each company */}
         <section className="section section--subtle" id="featured">
           <div className="container">
             <div className="section-head">
-              <div><p className="eyebrow" data-reveal="">Featured projects</p><h2 data-reveal="" style={{ "--i": 1 }}>Built by DPJ</h2><p className="lead" data-reveal="" style={{ "--i": 2 }}>A selection of recent work across all four companies.</p></div>
+              <div><p className="eyebrow" data-reveal="">Featured projects</p><h2 data-reveal="" style={{ "--i": 1 }}>Built by DPJ</h2><p className="lead" data-reveal="" style={{ "--i": 2 }}>The latest two projects from each of our four companies.</p></div>
               <Link className="btn btn--dark" href="/projects" data-reveal="">View all projects <Icon name="arrow" /></Link>
             </div>
-            <div className="pgrid">{DPJ.projects.filter(p => p.featured).slice(0, 6).map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}</div>
+            <div className="pgrid pgrid--4">{featured.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}</div>
           </div>
         </section>
 
