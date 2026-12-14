@@ -81,9 +81,13 @@
 .fx-fine .btn--lg, .fx-fine .icon-btn, .fx-fine .socials a, .fx-fine .wa, .fx-fine .nav .btn { transition: translate 500ms cubic-bezier(.34, 1.56, .64, 1), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), scale 150ms ease; }
 .fx-fine .is-magnet { transition: translate 120ms linear, background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), scale 150ms ease !important; }
 
-/* Spotlight: a soft logo-yellow glow follows the pointer across cards */
-.fx-fine :is(.service, .value, .dcard, .cta-card, .titleblock > div) {
+/* Spotlight: a soft glow follows the pointer, only while it is over the card
+   (it used to stay where the pointer left, a stuck smudge in the corner) */
+.fx-fine :is(.service, .value, .dcard, .titleblock > div):hover {
   background-image: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 237, 14, .13), transparent 65%);
+}
+.fx-fine .cta-card--dark:hover {
+  background-image: radial-gradient(360px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, .07), transparent 65%);
 }
 
 @media (prefers-reduced-motion: reduce) {
