@@ -6,22 +6,18 @@
 import { useEffect, useRef, useState } from "react";
 import { A, Icon, Ph } from "../ui";
 import { ISLAND_PATH } from "@/lib/island";
-import DPJ from "@/lib/data";
+import DPJ, { subOf } from "@/lib/data";
 
-/* Hero slides: one banner per subsidiary (client decision, Dec 2026). Mirrors the CMS "Home page hero"
-   fields; the sub-headlines are each company's tagline from lib/data.js. */
-const HEADLINES = {
-  construction: ["Buildings and", "<em>civil works</em>"],
-  piling: ["Deep", "<em>foundations</em>"],
-  transport: ["Cranes and", "<em>heavy haulage</em>"],
-  steel: ["Pre-engineered", "<em>steel buildings</em>"]
+/* Hero banners come from the CMS (Home page → Hero banners): one per company.
+   Without an uploaded photo, a placeholder for that company is shown. */
+const PLACEHOLDER = { construction: "Construction site", piling: "Piling rig", transport: "Transport crane", steel: "Steel frame" };
+const toSlide = b => {
+  const s = subOf(b.subsidiary) || DPJ.subsidiaries[0];
+  return {
+    icon: s.icon, tone: s.tone, label: PLACEHOLDER[s.slug], photo: b.photo,
+    lines: [b.headline, b.highlight], sub: b.text, cta1: b.button1, cta2: b.button2
+  };
 };
-const PHOTOS = { construction: "Construction site", piling: "Piling rig", transport: "Transport crane", steel: "Steel frame" };
-const slides = DPJ.subsidiaries.map(s => ({
-  tab: s.short, eyebrow: s.name, icon: s.icon, tone: s.tone, photo: PHOTOS[s.slug],
-  lines: HEADLINES[s.slug], sub: s.tagline,
-  cta1: [`Explore ${s.name}`, `/${s.slug}`], cta2: [`${s.short} projects`, `/projects?category=${s.slug}`]
-}));
 
 function useIsland(runwayRef, heroRef, canvasRef) {
   useEffect(() => {
@@ -40,7 +36,6 @@ function useIsland(runwayRef, heroRef, canvasRef) {
 
     const ctx = canvas.getContext("2d");
     const copy = hero.querySelector(".hero__content");
-    const tabs = hero.querySelector(".hero__tabs");
     const final = hero.querySelector(".hero__final");
     const clamp = v => Math.max(0, Math.min(1, v));
     const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -64,7 +59,6 @@ function useIsland(runwayRef, heroRef, canvasRef) {
       const t = ease(clamp((p - 0.06) / 0.7));
       const fin = clamp((p - 0.78) / 0.14);
       copy.style.opacity = 1 - fade; copy.style.transform = `translateY(${-fade * 40}px)`;
-      if (tabs) tabs.style.opacity = 1 - fade;
       hero.classList.toggle("is-taken", p > 0.06);
       if (final) { final.style.opacity = fin; final.style.transform = `translateY(${(1 - fin) * 30}px)`; final.style.visibility = fin > 0 ? "visible" : "hidden"; }
 
@@ -115,7 +109,8 @@ function useIsland(runwayRef, heroRef, canvasRef) {
   }, [runwayRef, heroRef, canvasRef]);
 }
 
-export default function HomeHero() {
+export default function HomeHero({ banners = [] }) {
+  const slides = banners.map(toSlide);
   const [cur, setCur] = useState(0);
   const [ready, setReady] = useState(false);
   const runway = useRef(null), hero = useRef(null), canvas = useRef(null);
@@ -123,20 +118,23 @@ export default function HomeHero() {
 
   // each slide change replays the title animation, then moves on after 6 s
   useEffect(() => {
+    if (!slides.length) return;
     setReady(false);
     let r2;
     const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setReady(true)); });
     const t = setTimeout(() => setCur(c => (c + 1) % slides.length), 6000);
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); clearTimeout(t); };
-  }, [cur]);
+  }, [cur, slides.length]);
 
-  const s = slides[cur];
+  if (!slides.length) return null;
+
+  const s = slides[cur % slides.length];
   return (
     <div className="hero-runway" ref={runway}>
       <section className={`hero on-dark${ready ? " is-ready" : ""}`} ref={hero} aria-roledescription="carousel" aria-label="Highlights">
         <div className="hero__grid"></div>
         <div className="hero__media">
-          {slides.map((sl, i) => <Ph key={i} label={`${sl.photo} · hero banner · slide ${i + 1}`} tone={sl.tone} className={i === cur ? "is-active" : ""} data-i={i} />)}
+          {slides.map((sl, i) => <Ph key={i} label={`${sl.label} · hero banner · slide ${i + 1}`} photo={sl.photo} tone={sl.tone} className={i === cur ? "is-active" : ""} data-i={i} />)}
         </div>
         <canvas className="hero__mask" ref={canvas} aria-hidden="true"></canvas>
         <div className="hero__final" aria-hidden="true">
@@ -151,27 +149,16 @@ export default function HomeHero() {
           </div></div>
         </div>
         <div className="hero__edge"></div>
-        <div className="hero__badge" aria-hidden="true">
-          <svg className="ring" viewBox="0 0 152 152"><defs><path id="c" d="M76 76m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" /></defs><text fontFamily="Inter" fontSize="10.5" fontWeight="600" letterSpacing="3.4" fill="#FFED0E"><textPath href="#c">DPJ GROUP OF COMPANIES · SINCE 1960 ·</textPath></text></svg>
-          <div><b>60+</b><small>Years</small></div>
-        </div>
         <div className="hero__content"><div className="container"><div className="hero__copy">
-          <p className="eyebrow">{s.eyebrow}</p>
-          <h1>{s.lines.map((l, i) => <span className="line" key={cur + "-" + i}><span style={{ "--l": i }} dangerouslySetInnerHTML={{ __html: l }} /></span>)}</h1>
+          {/* the page heading stays fixed; the rotating slide titles keep their look but are not headings (SEO review, Dec 2026) */}
+          <h1 className="eyebrow">Piling, construction, crane hire and steel buildings in Sri Lanka</h1>
+          <p className="hero__title">{s.lines.map((l, i) => <span className="line" key={cur + "-" + i}><span style={{ "--l": i }}>{i === 1 ? <em>{l}</em> : l}</span></span>)}</p>
           <p className="lead">{s.sub}</p>
           <div className="hero__actions">
             <A className="btn btn--lg" href={s.cta1[1]}>{s.cta1[0]} <Icon name="arrow" /></A>
             <A className="btn btn--outline btn--lg" href={s.cta2[1]}>{s.cta2[0]}</A>
           </div>
         </div></div></div>
-        {/* tabs are hidden by the 26 Nov direction; kept for the CMS slide order */}
-        <div className="container"><div className="hero__tabs" role="tablist">
-          {slides.map((sl, i) => (
-            <button key={i} className={`hero__tab${i === cur && ready ? " is-active" : ""}`} role="tab" aria-selected={i === cur} onClick={() => setCur(i)}>
-              <b><Icon name={sl.icon} />{sl.tab}</b>
-            </button>
-          ))}
-        </div></div>
       </section>
     </div>
   );
