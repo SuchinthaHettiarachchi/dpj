@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DPJ from "@/lib/data";
 import Footer from "@/components/Footer";
+import { getProjects } from "@/lib/cms";
 import { Crumbs, Icon, Ph, ProjectCard, StatBlock, Todo } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }) {
 export default async function SubsidiaryPage({ params }) {
   const s = find((await params).sub);
   if (!s) notFound();
-  const projects = DPJ.projects.filter(p => p.sub === s.slug);
+  const projects = (await getProjects()).filter(p => p.sub === s.slug);
   const others = DPJ.subsidiaries.filter(x => x !== s);
   const lower = s.short.toLowerCase();
   return (
@@ -27,9 +28,9 @@ export default async function SubsidiaryPage({ params }) {
         <section className="sub-hero on-dark">
           <div className="sub-hero__copy">
             <Crumbs items={[["Subsidiaries"], [s.short]]} />
-            <p className="eyebrow">A DPJ Group company</p>
-            <h1 className="ttl ttl--xl"><Icon name={s.icon} /><span>{s.name}</span></h1>
-            <p className="lead">{s.tagline}</p>
+            <p className="eyebrow">{s.heroEyebrow}</p>
+            <h1 className="t-h2">{s.heroTitle}</h1>
+            <p className="lead">{s.heroLead}</p>
             <div className="sub-hero__ctas">
               <Link className="btn btn--lg" href={`/projects?category=${s.slug}`}>View {lower} projects <Icon name="arrow" /></Link>
               <Link className="btn btn--outline btn--lg" href={`/board-of-directors#${s.slug}-leadership`}>Meet the leadership</Link>
@@ -38,23 +39,27 @@ export default async function SubsidiaryPage({ params }) {
           <div className="sub-hero__media"><Ph label={s.heroPhoto} tone={s.tone} /></div>
         </section>
 
+        {/* Who we are: intro, actions and key figures in one card (client design, Dec 2026) */}
         <section className="section">
-          <div className="container split">
-            <div>
-              <p className="eyebrow" data-reveal="">Who we are</p>
-              <h2 data-reveal="" style={{ "--i": 1 }}>{s.line}</h2>
+          <div className="container">
+            <div className="wwa">
+              <div className="wwa__body">
+                <h2 data-reveal="">{s.line}</h2>
+                <p className="wwa__lead" data-reveal="" style={{ "--i": 1 }}>{s.lead}</p>
+                <p className="wwa__para" data-reveal="" style={{ "--i": 2 }}>{s.para}</p>
+                <div className="wwa__acts" data-reveal="" style={{ "--i": 3 }}>
+                  <Link className="btn" href="/contact">Request a quote <Icon name="arrow" /></Link>
+                  <Link className="btn btn--outline" href={`/projects?category=${s.slug}`}>View {lower} projects</Link>
+                </div>
+                <div className="wwa__stats">
+                  {s.figures.map(([n, suf, l], i) => <StatBlock key={l} n={n} suffix={suf} label={l} i={i} />)}
+                </div>
+                <p className="wwa__strip" data-reveal="">{s.strip}</p>
+              </div>
+              <div className="wwa__media" data-reveal="" style={{ "--i": 1 }}>
+                <Ph label={s.whoPhoto?.alt || `${s.heroPhoto.split(" · ")[0]} · who we are`} tone={s.tone} photo={s.whoPhoto} />
+              </div>
             </div>
-            <div>
-              <p className="lead" data-reveal="">{s.lead}</p>
-              <p data-reveal="" style={{ "--i": 1 }}>{s.para}</p>
-              <p className="reg-strip" data-reveal="" style={{ "--i": 2 }}>{s.strip}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section section--dark on-dark section--tight">
-          <div className="container grid grid-4">
-            {s.figures.map(([n, suf, l], i) => <StatBlock key={l} n={n} suffix={suf} label={l} i={i} />)}
           </div>
         </section>
 
@@ -125,12 +130,12 @@ export default async function SubsidiaryPage({ params }) {
 
         <section className="section section--subtle">
           <div className="container">
-            <div className="section-head"><div><p className="eyebrow">The group</p><h2>Our other companies</h2></div></div>
+            <div className="section-head"><div><p className="eyebrow">The group</p><h2>DPJ Subsidiaries</h2></div></div>
             <div className="grid grid-3">
               {others.map((o, i) => (
                 <Link key={o.slug} className="scard" href={`/${o.slug}`} data-reveal="" style={{ "--i": i }}>
                   <Ph label={o.short} tone={o.tone} />
-                  <div className="scard__body"><h3 className="ttl"><Icon name={o.icon} /><span>{o.short}</span></h3><span className="link-arrow"><span>Explore</span><Icon name="arrow" /></span></div>
+                  <div className="scard__body"><h3 className="ttl"><Icon name={o.icon} /><span>{o.groupName}</span></h3><span className="link-arrow"><span>Explore</span><Icon name="arrow" /></span></div>
                 </Link>
               ))}
             </div>
