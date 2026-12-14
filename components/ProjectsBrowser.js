@@ -1,16 +1,22 @@
 "use client";
-/* Projects grid with subsidiary filter. Design states: ?category=piling · ?state=loading · ?state=empty */
+/* Projects grid with a company filter and a Completed / Ongoing sub-filter.
+   Shows 6 projects, then 6 more each time "Show more" is pressed (client feedback, Dec 2026).
+   Design states: ?category=piling · ?status=ongoing · ?state=loading · ?state=empty */
 import { useEffect, useRef, useState } from "react";
 import DPJ from "@/lib/data";
 import { observe } from "@/lib/motion";
 import Chips from "./Chips";
 import { Icon, ProjectCard } from "./ui";
-import LoadingButton from "./LoadingButton";
 
 const cats = [["all", "All"], ...DPJ.subsidiaries.map(s => [s.slug, s.short])];
-const counts = k => (k === "all" ? DPJ.projects.length : DPJ.projects.filter(p => p.sub === k).length);
-
-export default function ProjectsBrowser({ initialCategory, state }) {
+const statuses = [["all", "All"], ["completed", "Completed"], ["ongoing", "Ongoing"]];
+const PAGE = 6;
+export default function ProjectsBrowser({ projects, initialCategory, initialStatus, state }) {
+  const startStatus = statuses.some(c => c[0] === initialStatus) ? initialStatus : "all";
+  const [status, setStatus] = useState(startStatus);
+  const [limit, setLimit] = useState(PAGE);
+  const inStatus = p => status === "all" || p.status.toLowerCase() === status;
+  const counts = k => projects.filter(p => inStatus(p) && (k === "all" || p.sub === k)).length;
   const start = cats.some(c => c[0] === initialCategory) ? initialCategory : "all";
   const [chip, setChip] = useState(start);   // highlighted chip (moves at once)
   const [cat, setCat] = useState(start);     // category the grid shows (after the fade out)
@@ -21,27 +27,40 @@ export default function ProjectsBrowser({ initialCategory, state }) {
   useEffect(() => { setChip(start); setCat(start); }, [start]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const pick = k => {
-    setChip(k);
-    const url = new URL(location.href);
-    k === "all" ? url.searchParams.delete("category") : url.searchParams.set("category", k);
-    history.replaceState(history.state, "", url);
+  // fade the grid out, apply the change, fade back in with the first 6 projects
+  const refilter = apply => {
     setOut(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      setCat(k);
+      apply(); setLimit(PAGE);
       requestAnimationFrame(() => { setOut(false); if (grid.current) observe(grid.current); });
     }, 220);
   };
+  const setParam = (key, v) => {
+    const url = new URL(location.href);
+    v === "all" ? url.searchParams.delete(key) : url.searchParams.set(key, v);
+    history.replaceState(history.state, "", url);
+  };
+  const pick = k => { setChip(k); setParam("category", k); refilter(() => setCat(k)); };
+  const pickStatus = k => { setParam("status", k); refilter(() => setStatus(k)); };
 
-  const show = p => (cat === "all" || p.sub === cat) && !(empty && cat === "steel");
-  const n = DPJ.projects.filter(show).length;
+  const match = p => (cat === "all" || p.sub === cat) && inStatus(p) && !(empty && cat === "steel");
+  const matching = projects.filter(match);
+  const n = matching.length, shown = Math.min(n, limit);
+  const visible = new Set(matching.slice(0, limit));
+  const more = () => {
+    setLimit(l => l + PAGE);
+    requestAnimationFrame(() => { if (grid.current) observe(grid.current); });
+  };
 
   return (
     <>
       <div className="filterbar"><div className="container">
-        <Chips items={cats.map(([k, l]) => ({ value: k, label: l, count: empty && k === "steel" ? 0 : counts(k) }))} value={chip} onPick={pick} label="Filter projects by subsidiary" />
-        <p className="result-count" aria-live="polite">Showing <b>{state === "loading" ? 0 : n}</b> projects</p>
+        <div className="filterbar__groups">
+          <Chips items={cats.map(([k, l]) => ({ value: k, label: l, count: empty && k === "steel" ? 0 : counts(k) }))} value={chip} onPick={pick} label="Filter projects by company" />
+          <Chips className="chips chips--sub" items={statuses.map(([k, l]) => ({ value: k, label: l }))} value={status} onPick={pickStatus} label="Filter projects by status" />
+        </div>
+        <p className="result-count" aria-live="polite">Showing <b>{state === "loading" ? 0 : shown}</b> of {state === "loading" ? 0 : n} {n === 1 ? "project" : "projects"}</p>
       </div></div>
 
       <section className="section">
@@ -57,19 +76,19 @@ export default function ProjectsBrowser({ initialCategory, state }) {
             </div>
           ) : (
             <div className={`pgrid${cat === "all" ? " pgrid--featured" : ""}`} ref={grid}>
-              {DPJ.projects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i} hidden={!show(p)} out={out} />)}
+              {projects.map((p, i) => <ProjectCard key={p.slug} p={p} i={i % PAGE} hidden={!visible.has(p)} out={out} />)}
             </div>
           )}
           <div className="empty" hidden={n !== 0 || state === "loading"}>
             <div className="empty__icon"><Icon name="search" /></div>
             <h4>No projects in this category yet</h4>
-            <p>We&apos;re adding new work regularly. Try another subsidiary or view all projects.</p>
-            <button className="btn btn--dark" onClick={() => pick("all")}>View all projects</button>
+            <p>We&apos;re adding new work regularly. Try another company or status, or view all projects.</p>
+            <button className="btn btn--dark" onClick={() => { pick("all"); pickStatus("all"); }}>View all projects</button>
           </div>
           <div className="load-more" hidden={n === 0}>
-            <div className="load-more__bar"><span style={{ width: "100%" }}></span></div>
-            <small>You&apos;ve viewed {n} of {n} projects</small>
-            <LoadingButton reset={1200}>Load more projects</LoadingButton>
+            <div className="load-more__bar"><span style={{ width: `${n ? (shown / n) * 100 : 0}%` }}></span></div>
+            <small>You&apos;ve viewed {shown} of {n} projects</small>
+            {shown < n ? <button className="btn btn--dark" onClick={more}>Show more <Icon name="arrow" /></button> : null}
           </div>
         </div>
       </section>
