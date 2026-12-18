@@ -18,7 +18,7 @@
 .hero .hero__title { margin: 0; font-weight: var(--fw-medium); text-wrap: balance; color: var(--white); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
 .hero .hero__title .line { display: block; overflow: hidden; padding-bottom: .06em; }
 .hero .hero__title .line > span { display: block; transform: translateY(105%); transition: transform 750ms var(--ease); transition-delay: calc(var(--l) * 110ms + 150ms); }
-.hero.is-ready h1 .line > span { transform: none; }
+.hero.is-ready .hero__title .line > span { transform: none; }
 .hero .hero__title em { font-style: normal; color: var(--color-accent); }
 .hero .lead { color: var(--color-text-inverse-muted); margin: 28px 0 36px; max-width: 46ch; opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease) 600ms, transform 600ms var(--ease) 600ms; }
 .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease) 750ms, transform 600ms var(--ease) 750ms; }
