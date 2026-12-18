@@ -140,7 +140,7 @@ export default function HomeHero({ banners = [] }) {
         <div className="hero__final" aria-hidden="true">
           <div className="container"><div className="hero__final-inner">
             <h2>Building in Sri Lanka <em>since 1960</em></h2>
-            <p>Construction, piling, transport and steel, grown from one vehicle at the Colombo Port.</p>
+            <p>Construction, piling, transport and steel, grown from a transport company founded in 1960.</p>
             <dl className="hero__figs">
               <div><dt>60+</dt><dd>Years building</dd></div>
               <div><dt>11</dt><dd>BAUER piling rigs</dd></div>
