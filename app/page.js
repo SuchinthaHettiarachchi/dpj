@@ -2,12 +2,13 @@ import Link from "next/link";
 import DPJ from "@/lib/data";
 import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
-import Testimonials from "@/components/home/Testimonials";
-import { Icon, Ph, PostCard, ProjectCard, StatBlock, Todo } from "@/components/ui";
+import { Icon, Ph, PostCard, ProjectCard, StatBlock } from "@/components/ui";
 import { getFeaturedProjects, getHome, getPosts } from "@/lib/cms";
 
 const caps = [["building", "Commercial & public buildings", "Offices, hospitals, schools and civic buildings."], ["road", "Roads & bridges", "Expressways, interchanges and bridges."], ["piling", "Deep foundations", "Bored, driven and sheet piling."], ["beam", "Structural steel", "Fabrication, supply and erection."], ["truck", "Heavy haulage", "Plant, machinery and materials transport."], ["factory", "Industrial & logistics", "Factories, warehouses and yards."], ["home", "Residential", "Apartments and housing schemes."], ["hardhat", "Design & build", "One partner from concept to handover."]];
-const logos = [["ROAD", "DEV"], ["PORT", "CITY"], ["LANKA", "BUILD"], ["SIERRA", "CO"], ["MAGA", "ENG"], ["ACCESS", "LK"], ["CHEC", "INT"], ["HOLCIM", "X"]];
+/* one tile per logo (Home Lands appears twice in the client list with the same logo) */
+const logos = DPJ.clients.filter((c, i, all) => all.findIndex(x => x.logo === c.logo) === i);
+const rows = [logos.slice(0, Math.ceil(logos.length / 2)), logos.slice(Math.ceil(logos.length / 2))];
 
 export const metadata = {
   title: { absolute: "No. 1 Construction & Engineering Group in Sri Lanka | DPJ Group" },
@@ -27,7 +28,7 @@ export default async function Home() {
           <div className="split-bleed__text">
             <p className="eyebrow" data-reveal="">Our legacy</p>
             <h2 data-reveal="" style={{ "--i": 1 }}>A family-owned group, six decades on</h2>
-            <p className="lead" data-reveal="" style={{ "--i": 1 }}>DPJ began in 1960 with one vehicle carrying cargo from the Colombo Port. Today it runs four companies covering construction, piling, transport and steel.</p>
+            <p className="lead" data-reveal="" style={{ "--i": 1 }}>DPJ began in 1960 as a passenger transport company serving Sri Lanka's tourism industry. Today it runs four companies covering construction, piling, transport and steel.</p>
             <p data-reveal="" style={{ "--i": 2 }}>Because the four companies share plant, people and a head office, a client can give DPJ the foundations, the steel frame and the haulage on the same job.</p>
             <div className="since-big" data-reveal="" style={{ "--i": 3 }}><span>Building Sri Lanka since</span><b>1960</b></div>
             <div className="stats">
@@ -84,13 +85,18 @@ export default async function Home() {
 
         {/* Partners / client logos */}
         <section className="section--tight" id="partners" aria-label="Partners and clients">
-          <div className="container"><h2 className="partners-title">Clients and partners <Todo>logos to confirm</Todo></h2></div>
-          <div className="marquee"><div className="marquee__track">
-            {[...logos, ...logos].map(([a, b], i) => <div key={i} className="logo-tile" aria-label="Client logo">{a}<i>{b}</i></div>)}
-          </div></div>
+          <div className="container"><h2 className="partners-title">Clients and partners</h2></div>
+          {/* two rows: the top one moves left to right, the bottom one right to left */}
+          <div className="marquees">
+            {rows.map((row, r) => (
+              <div key={r} className={`marquee${r === 0 ? " marquee--rev" : ""}`}><div className="marquee__track">
+                {[...row, ...row].map((c, i) => <div key={i} className="logo-tile" aria-hidden={i >= row.length || undefined}><img src={c.logo} alt={i < row.length ? c.name : ""} loading="lazy" decoding="async" /></div>)}
+              </div></div>
+            ))}
+          </div>
         </section>
 
-        <Testimonials />
+        {/* Testimonials stay hidden until DPJ supplies 3 to 4 real ones (form R1 left them blank) */}
 
         {/* Latest insights (CMS: Blog + News & CSR) */}
         <section className="section" id="insights">
