@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import DPJ from "@/lib/data";
 import Footer from "@/components/Footer";
 import { getProjects } from "@/lib/cms";
-import { Crumbs, Icon, Ph, ProjectCard, StatBlock, Todo } from "@/components/ui";
+import { Crumbs, Icon, Ph, ProjectCard, StatBlock } from "@/components/ui";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => DPJ.subsidiaries.map(s => ({ sub: s.slug }));
@@ -21,6 +21,7 @@ export default async function SubsidiaryPage({ params }) {
   if (!s) notFound();
   const projects = (await getProjects()).filter(p => p.sub === s.slug);
   const others = DPJ.subsidiaries.filter(x => x !== s);
+  const clients = DPJ.clients.filter(c => c.subs.includes(s.slug));
   const lower = s.short.toLowerCase();
   return (
     <>
@@ -46,7 +47,7 @@ export default async function SubsidiaryPage({ params }) {
               <div className="wwa__body">
                 <h2 data-reveal="">{s.line}</h2>
                 <p className="wwa__lead" data-reveal="" style={{ "--i": 1 }}>{s.lead}</p>
-                <p className="wwa__para" data-reveal="" style={{ "--i": 2 }}>{s.para}</p>
+                {s.paras.map((t, i) => <p key={i} className="wwa__para" data-reveal="" style={{ "--i": 2 }}>{t}</p>)}
                 <div className="wwa__acts" data-reveal="" style={{ "--i": 3 }}>
                   <Link className="btn" href="/contact">Request a quote <Icon name="arrow" /></Link>
                   <Link className="btn btn--outline" href={`/projects?category=${s.slug}`}>View {lower} projects</Link>
@@ -83,11 +84,34 @@ export default async function SubsidiaryPage({ params }) {
           </section>
         ) : null}
 
+        {s.lifts ? (
+          <section className="section" style={{ paddingTop: 0 }}>
+            <div className="container">
+              <div className="section-head"><div><p className="eyebrow" data-reveal="">Heavy lifting</p><h2 data-reveal="" style={{ "--i": 1 }}>Lifts we have done</h2></div></div>
+              <div className="lifts" data-reveal="">
+                <table>
+                  <thead><tr><th scope="col">Client</th><th scope="col">Job</th><th scope="col">Crane used</th></tr></thead>
+                  <tbody>{s.lifts.map(([c, j, t], i) => <tr key={i}><td>{c}</td><td>{j}</td><td>{t ? `${t} crane` : ""}</td></tr>)}</tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {clients.length > 2 ? (
+          <section className="section" style={{ paddingTop: 0 }}>
+            <div className="container">
+              <div className="section-head"><div><p className="eyebrow" data-reveal="">Clients</p><h2 data-reveal="" style={{ "--i": 1 }}>Who we have worked for</h2></div></div>
+              <ul className="clogos">{clients.map((c, i) => <li key={c.name} className="clogo" data-reveal="" style={{ "--i": i % 4 }}><img src={c.logo} alt={c.name} loading="lazy" decoding="async" /></li>)}</ul>
+            </div>
+          </section>
+        ) : null}
+
         {s.partner ? (
           <section className="section">
             <div className="container split partner">
               <div>
-                <div className="partner__logo" data-reveal="">GB Industrial logo <Todo>awaiting approval</Todo></div>
+                <div className="partner__logo" data-reveal=""><img src="/assets/img/clients/gb-industrial.jpg" alt="GB Industrial Steel Joint Stock Company logo" /></div>
                 <p className="eyebrow" data-reveal="">Our partner</p>
                 <h2 data-reveal="" style={{ "--i": 1 }}>Backed by GB Industrial, Vietnam</h2>
                 {s.partner.paras.map((t, i) => <p key={i} className={i ? undefined : "lead"} data-reveal="" style={{ "--i": i + 1 }}>{t}</p>)}
