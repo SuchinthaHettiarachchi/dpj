@@ -56,7 +56,7 @@
 .wwa__media .ph { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
 .wwa__media .ph > img { object-position: 82% 60%; }
 @media (max-width: 900px) { .wwa { grid-template-columns: 1fr; } .wwa__media { min-height: 380px; order: -1; } }
-@media (max-width: 480px) { .wwa__stats { gap: 24px 16px; } .wwa__acts .btn { flex: 1 1 100%; } }
+@media (max-width: 480px) { .wwa { padding: 8px; } .wwa__body { padding: 28px 20px; } .wwa__media { min-height: 300px; } .wwa__stats { gap: 24px 16px; padding-top: 36px; } .wwa__acts .btn { flex: 1 1 100%; } }
 
 /* ================= OUR VALUES: scroll story (client design, Dec 2026) ================= */
 .vhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; margin-bottom: clamp(48px, 6vw, 88px); }
@@ -66,8 +66,8 @@
 .vstage { position: sticky; top: calc(var(--nav-h) + 24px); aspect-ratio: 4/5; max-height: calc(100vh - var(--nav-h) - 48px); width: 100%; border-radius: var(--r-xl); overflow: hidden; background: var(--ink-800); }
 .vstage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s var(--ease), transform 1.4s var(--ease); }
 .vstage img.on { opacity: 1; transform: scale(1); }
-.vstage img:nth-child(2) { object-position: 80% 50%; }
-.vprog { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.vstage img[src*="value-quality"] { object-position: 80% 50%; }
+.vprog { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .vprog span { height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); overflow: hidden; }
 .vprog span i { display: block; height: 100%; width: 0; background: var(--white); transition: width .6s var(--ease); }
 .vprog span.done i { width: 100%; }
@@ -110,3 +110,41 @@
 .chips--sub .chip { min-height: 36px; padding: 0 14px; }
 .load-more .btn svg { transform: rotate(90deg); }
 .load-more .btn:hover svg { transform: rotate(90deg) translateX(3px); }
+
+/* ---------- Client content R1 (Dec 2026) ---------- */
+/* crane jobs table (Tours & Transport) */
+.lifts { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--r-lg); background: var(--color-surface); }
+.lifts table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.lifts th { text-align: left; font-weight: var(--fw-medium); color: var(--color-heading); background: var(--stone-100); padding: 14px 20px; }
+.lifts td { padding: 14px 20px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); vertical-align: top; }
+.lifts td:first-child { color: var(--color-heading); font-weight: var(--fw-medium); }
+.lifts td:last-child, .lifts th:last-child { white-space: nowrap; }
+@media (max-width: 640px) {
+  .lifts { border: 0; background: none; overflow: visible; }
+  .lifts thead { display: none; }
+  .lifts table, .lifts tbody, .lifts tr, .lifts td { display: block; }
+  .lifts tr { padding: 16px 18px; margin-bottom: 10px; border: 1px solid var(--color-border); border-radius: var(--r-md); background: var(--color-surface); }
+  .lifts td { padding: 0; border: 0; }
+  .lifts td + td { margin-top: 4px; }
+  .lifts td:empty { display: none; }
+  .lifts td:last-child { margin-top: 10px; font-weight: var(--fw-medium); color: var(--color-heading); }
+}
+/* client logo grid (company pages) and logo marquee (home) */
+.clogos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.clogo { height: 96px; display: grid; place-items: center; padding: 16px; border: 1px solid var(--color-border); border-radius: var(--r-md); background: var(--white); }
+.clogo img, .logo-tile img { max-width: 100%; max-height: 56px; object-fit: contain; }
+@media (max-width: 480px) { .clogos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clogo { height: 84px; } }
+.logo-tile { background: var(--white); padding: 16px 20px; filter: none; }
+.partner__logo { padding: 12px 20px; background: var(--white); }
+.partner__logo img { display: block; height: 48px; width: auto; }
+/* mission: short statement, then the full mission in body text */
+.vm__card p.vm__more { margin: 20px 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: inherit; opacity: .85; max-width: 60ch; }
+/* board: two portraits a row on phones (the supplied photos are small) */
+@media (max-width: 640px) {
+  .leader-group .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .leader-group .dcard__body { padding: 14px; }
+}
+/* home client logos: two rows moving in opposite directions */
+.marquees { display: grid; gap: 16px; }
+.marquee--rev .marquee__track { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .marquees .marquee__track { animation: none; } }
