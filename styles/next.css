@@ -148,3 +148,13 @@
 .marquees { display: grid; gap: 16px; }
 .marquee--rev .marquee__track { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) { .marquees .marquee__track { animation: none; } }
+/* logo rows on phones: smaller tiles, a similar pace, and no pause after a tap (touch screens keep :hover after tapping) */
+@media (hover: none) { .marquee:hover .marquee__track { animation-play-state: running; } }
+@media (max-width: 640px) {
+  .marquees { gap: 10px; }
+  .marquee { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .marquee__track { gap: 10px; animation-duration: 28s; }
+  .logo-tile { width: 140px; height: 72px; padding: 12px 14px; }
+  .logo-tile img { max-height: 40px; }
+  .partners-title { margin-bottom: 24px; }
+}
