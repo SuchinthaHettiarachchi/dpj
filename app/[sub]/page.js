@@ -6,6 +6,7 @@ import DPJ from "@/lib/data";
 import Footer from "@/components/Footer";
 import { getProjects } from "@/lib/cms";
 import { Crumbs, Icon, Ph, ProjectCard, StatBlock } from "@/components/ui";
+import { PilingFleet, SafetyPolicies, SteelProducts } from "@/components/CompanySections";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => DPJ.subsidiaries.map(s => ({ sub: s.slug }));
@@ -26,11 +27,11 @@ export default async function SubsidiaryPage({ params }) {
   return (
     <>
       <main>
-        <section className="sub-hero sub-hero--art on-dark" style={{ "--art": `url(/assets/img/heroes/${s.slug}.webp)` }}>
+        <section className="sub-hero sub-hero--art on-dark" style={{ "--art": `url(/assets/img/bg/dpj-${s.slug}-bg.webp)` }}>
           <div className="sub-hero__copy">
             <Crumbs items={[["Subsidiaries"], [s.short]]} />
             <p className="eyebrow">{s.heroEyebrow}</p>
-            <h1 className="t-h2">{s.heroTitle}</h1>
+            <h1>{s.heroTitle}</h1>
             <p className="lead">{s.heroLead}</p>
             <div className="sub-hero__ctas">
               <Link className="btn btn--lg" href={`/projects?category=${s.slug}`}>View {lower} projects <Icon name="arrow" /></Link>
@@ -63,14 +64,17 @@ export default async function SubsidiaryPage({ params }) {
           </div>
         </section>
 
-        <section className="section section--subtle">
+        <section className={`section services-bg services-bg--${s.slug}`}>
           <div className="container">
-            <div className="section-head"><div><p className="eyebrow" data-reveal="">Services & capabilities</p><h2 data-reveal="" style={{ "--i": 1 }}>What {s.name} does</h2></div></div>
+            {/* on-dark goes on the heading only, so the card text stays dark */}
+            <div className="section-head on-dark"><div><p className="eyebrow" data-reveal="">Services & capabilities</p><h2 data-reveal="" style={{ "--i": 1 }}>What {s.name} does</h2></div></div>
             <div className="services">
-              {s.services.map(([ic, t, d], i) => <div key={t} className="service" data-reveal="" style={{ "--i": i % 3 }}><h5 className="ttl"><Icon name={ic} /><span>{t}</span></h5><p>{d}</p></div>)}
+              {s.services.map(([ic, t, d], i) => <div key={t} className="service" data-reveal="" style={{ "--i": i % 4 }}><Icon name={ic} /><h5>{t}</h5><p>{d}</p></div>)}
             </div>
           </div>
         </section>
+
+        {s.slug === "construction" ? <SafetyPolicies /> : null}
 
         {s.cranes ? (
           <section className="section">
@@ -97,15 +101,6 @@ export default async function SubsidiaryPage({ params }) {
           </section>
         ) : null}
 
-        {clients.length > 2 ? (
-          <section className="section" style={{ paddingTop: 0 }}>
-            <div className="container">
-              <div className="section-head"><div><p className="eyebrow" data-reveal="">Clients</p><h2 data-reveal="" style={{ "--i": 1 }}>Who we have worked for</h2></div></div>
-              <ul className="clogos">{clients.map((c, i) => <li key={c.name} className="clogo" data-reveal="" style={{ "--i": i % 4 }}><img src={c.logo} alt={c.name} loading="lazy" decoding="async" /></li>)}</ul>
-            </div>
-          </section>
-        ) : null}
-
         {s.partner ? (
           <section className="section">
             <div className="container split partner">
@@ -113,18 +108,23 @@ export default async function SubsidiaryPage({ params }) {
                 <div className="partner__logo" data-reveal=""><img src="/assets/img/clients/gb-industrial.jpg" alt="GB Industrial Steel Joint Stock Company logo" /></div>
                 <p className="eyebrow" data-reveal="">Our partner</p>
                 <h2 data-reveal="" style={{ "--i": 1 }}>Backed by GB Industrial, Vietnam</h2>
-                {s.partner.paras.map((t, i) => <p key={i} className={i ? undefined : "lead"} data-reveal="" style={{ "--i": i + 1 }}>{t}</p>)}
+                {s.partner.paras.map((t, i) => <p key={i} className="partner__text" data-reveal="" style={{ "--i": i + 1 }}>{t}</p>)}
                 <div className="partner__lists">
                   <div data-reveal=""><h6>GB Industrial</h6><ul>{s.partner.gb.map(t => <li key={t}>{t}</li>)}</ul></div>
                   <div data-reveal="" style={{ "--i": 1 }}><h6>DPJ Steel</h6><ul>{s.partner.dpj.map(t => <li key={t}>{t}</li>)}</ul></div>
                 </div>
               </div>
-              <Ph label="GB Industrial steel factory floor" tone="sand" ratio="4/5" />
+              <div className="partner__photo">
+                <Ph label="GB Industrial steel factory floor" tone="sand" ratio="4/5" />
+                <p className="partner__cap">GB Industrial manufactures the steel buildings that DPJ Steel erects in Sri Lanka. <a href="https://gbindustrial.vn/" target="_blank" rel="noopener">Visit their website</a></p>
+              </div>
             </div>
           </section>
         ) : null}
 
-        <section className="section" style={s.cranes || s.partner ? { paddingTop: 0 } : undefined}>
+        {s.slug === "steel" ? <SteelProducts /> : null}
+
+        <section className="section" style={s.cranes || s.slug === "construction" ? { paddingTop: 0 } : undefined}>
           <div className="container">
             <div className="section-head">
               <div><p className="eyebrow" data-reveal="">Selected projects</p><h2 data-reveal="" style={{ "--i": 1 }}>Recent {lower} work</h2></div>
@@ -134,7 +134,9 @@ export default async function SubsidiaryPage({ params }) {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
+        {s.slug === "piling" ? <PilingFleet /> : null}
+
+        <section className="section" style={s.slug === "piling" ? undefined : { paddingTop: 0 }}>
           <div className="container cta-duo">
             <Link className="cta-card cta-card--dark" href={`/board-of-directors#${s.slug}-leadership`} data-reveal="">
               <span className="eyebrow" style={{ color: "var(--gold-400)" }}>Leadership</span>
@@ -150,6 +152,15 @@ export default async function SubsidiaryPage({ params }) {
             </Link>
           </div>
         </section>
+
+        {clients.length > 2 ? (
+          <section className="section clients on-dark">
+            <div className="container">
+              <div className="section-head section-head--center"><div><p className="eyebrow" data-reveal="">Clients</p><h2 data-reveal="" style={{ "--i": 1 }}>Who we have worked for</h2></div></div>
+              <ul className="clogos">{clients.map((c, i) => <li key={c.name} className="clogo" data-reveal="" style={{ "--i": i % 4 }}><img src={c.logo} alt={c.name} loading="lazy" decoding="async" /></li>)}</ul>
+            </div>
+          </section>
+        ) : null}
 
         <section className="section section--subtle">
           <div className="container">
