@@ -26,7 +26,7 @@ export default async function SubsidiaryPage({ params }) {
   return (
     <>
       <main>
-        <section className="sub-hero on-dark">
+        <section className="sub-hero sub-hero--art on-dark" style={{ "--art": `url(/assets/img/heroes/${s.slug}.webp)` }}>
           <div className="sub-hero__copy">
             <Crumbs items={[["Subsidiaries"], [s.short]]} />
             <p className="eyebrow">{s.heroEyebrow}</p>
@@ -37,7 +37,6 @@ export default async function SubsidiaryPage({ params }) {
               <Link className="btn btn--outline btn--lg" href={`/board-of-directors#${s.slug}-leadership`}>Meet the leadership</Link>
             </div>
           </div>
-          <div className="sub-hero__media"><Ph label={s.heroPhoto} tone={s.tone} /></div>
         </section>
 
         {/* Who we are: intro, actions and key figures in one card (client design, Dec 2026) */}

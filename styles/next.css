@@ -158,3 +158,21 @@
   .logo-tile img { max-height: 40px; }
   .partners-title { margin-bottom: 24px; }
 }
+
+/* Company page heroes: DPJ's own line artwork, one per company, on the matching navy.
+   The art starts behind the menu bar so its cropped top edge never shows. */
+.sub-hero--art { grid-template-columns: 1fr; background: var(--ink-900); }
+.sub-hero--art::before { content: ""; position: absolute; inset: 80px 0 0; z-index: -1; background: var(--art) right top / cover no-repeat; animation: artIn 1200ms var(--ease) both; }
+.sub-hero--art .sub-hero__copy > * { max-width: min(640px, 50vw); }
+@keyframes artIn { from { opacity: 0; transform: translateX(24px); } }
+/* Tablet and phone: smaller art in its own band above the text */
+@media (max-width: 1023px) {
+  .sub-hero--art { min-height: 0; }
+  .sub-hero--art::before { inset: 68px 0 0; background-size: 900px auto; }
+  .sub-hero--art .sub-hero__copy { padding-top: calc(var(--nav-h) + 192px); }
+  .sub-hero--art .sub-hero__copy > * { max-width: 640px; }
+}
+@media (max-width: 640px) {
+  .sub-hero--art::before { inset: 60px 0 0; background-size: 760px auto; }
+  .sub-hero--art .sub-hero__copy { padding-top: calc(var(--nav-h) + 160px); }
+}
