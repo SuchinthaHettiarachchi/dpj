@@ -120,31 +120,14 @@ export function PostCard({ p, i = 0, tagText }) {
 }
 
 /* d is a real person { name, role, photo, bio } or a placeholder [role, focus, qualifications] */
-export function DirCard({ d, i, sub }) {
-  if (!Array.isArray(d)) {
-    return (
-      <article className="dcard" data-reveal="" style={{ "--i": i % 4 }}>
-        <Ph label={`Portrait of ${d.name}`} tone="ink" photo={d.photo ? { url: d.photo, alt: `${d.name}, ${d.role}, DPJ Group` } : undefined} />
-        <div className="dcard__body">
-          <h5>{d.name}</h5>
-          <div className="dcard__role">{d.role}</div>
-          {d.bio ? <details><summary>Short bio <Icon name="chev" /></summary><p>{d.bio}</p></details> : null}
-        </div>
-      </article>
-    );
-  }
-  const [role, focus, q] = d;
+export function DirCard({ d, i }) {
   return (
     <article className="dcard" data-reveal="" style={{ "--i": i % 4 }}>
-      <Ph label="Portrait 4:5" tone={["ink", "steel", "sand", "terra"][i % 4]} seed={role} />
+      <Ph label={`Portrait of ${d.name}`} tone="ink" photo={d.photo ? { url: d.photo, alt: `${d.name}, ${d.role}, DPJ Group` } : undefined} />
       <div className="dcard__body">
-        <h5>Full Name <Todo /></h5>
-        <div className="dcard__role">{role}</div>
-        {q ? <div className="dcard__q">{q}</div> : null}
-        <details>
-          <summary>Short bio <Icon name="chev" /></summary>
-          <p>{focus ? focus + ". " : ""}Joined DPJ Group in 20XX and has led major {sub || "group"} projects across Sri Lanka. Biography to be supplied by DPJ.</p>
-        </details>
+        <h3 className="t-h5">{d.name}</h3>
+        <div className="dcard__role">{d.role}</div>
+        {d.bio ? <details><summary>Short bio <Icon name="chev" /></summary><p>{d.bio}</p></details> : null}
       </div>
     </article>
   );

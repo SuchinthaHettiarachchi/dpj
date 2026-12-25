@@ -1,5 +1,5 @@
 /* Subsidiary page template (FRD: Subsidiary Pages, rough plan until DPJ fills the form).
-   Exactly two CTAs per page: Leadership -> /board-of-directors#<slug>-leadership, Projects -> /projects?category=<slug> */
+   Exactly two CTAs per page: Leadership -> /board-of-directors, Projects -> /projects?category=<slug> */
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DPJ from "@/lib/data";
@@ -35,7 +35,7 @@ export default async function SubsidiaryPage({ params }) {
             <p className="lead">{s.heroLead}</p>
             <div className="sub-hero__ctas">
               <Link className="btn btn--lg" href={`/projects?category=${s.slug}`}>View {lower} projects <Icon name="arrow" /></Link>
-              <Link className="btn btn--outline btn--lg" href={`/board-of-directors#${s.slug}-leadership`}>Meet the leadership</Link>
+              <Link className="btn btn--outline btn--lg" href="/board-of-directors">Meet the leadership</Link>
             </div>
           </div>
         </section>
@@ -138,10 +138,10 @@ export default async function SubsidiaryPage({ params }) {
 
         <section className="section" style={s.slug === "piling" ? undefined : { paddingTop: 0 }}>
           <div className="container cta-duo">
-            <Link className="cta-card cta-card--dark" href={`/board-of-directors#${s.slug}-leadership`} data-reveal="">
+            <Link className="cta-card cta-card--dark" href="/board-of-directors" data-reveal="">
               <span className="eyebrow" style={{ color: "var(--gold-400)" }}>Leadership</span>
-              <h3>Meet the people leading {s.name}</h3>
-              <p>See the directors and managers behind our {lower} work.</p>
+              <h3>Meet our directors</h3>
+              <p>The directors who lead DPJ Group and its four companies.</p>
               <span className="btn">View leadership <Icon name="arrow" /></span>
             </Link>
             <Link className="cta-card cta-card--yellow" href={`/projects?category=${s.slug}`} data-reveal="" style={{ "--i": 1 }}>

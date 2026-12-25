@@ -147,8 +147,8 @@
 .vm__card p.vm__more { margin: 20px 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: inherit; opacity: .85; max-width: 60ch; }
 /* board: two portraits a row on phones (the supplied photos are small) */
 @media (max-width: 640px) {
-  .leader-group .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .leader-group .dcard__body { padding: 14px; }
+  .grid-4.leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .leaders .dcard__body { padding: 14px; }
 }
 /* home client logos: two rows moving in opposite directions */
 .marquees { display: grid; gap: 16px; }
