@@ -12,10 +12,10 @@
 .logo:hover .logo__mark { transform: rotate(-6deg); }
 .logo__text { display: grid; line-height: 1; }
 .logo__text b { font: var(--fw-medium) var(--fs-h5)/1 var(--font-display); color: inherit; }
-.logo__text small { font: var(--fw-medium) var(--fs-xs)/1 var(--font-body); letter-spacing: var(--ls-caps); text-transform: uppercase; color: inherit; opacity: .7; margin-top: 4px; }
+.logo__text small { font: var(--fw-regular) var(--fs-sm)/1 var(--font-body); letter-spacing: var(--ls-caps); text-transform: uppercase; color: inherit; opacity: .7; margin-top: 4px; }
 .nav__menu { display: flex; align-items: center; gap: 4px; margin: 0 auto; list-style: none; padding: 0; }
 .nav__menu > li { position: relative; margin: 0; }
-.nav__link { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 14px; border: 0; background: none; cursor: pointer; color: inherit !important; font: var(--fw-medium) var(--fs-nav)/1 var(--font-body); text-transform: uppercase; letter-spacing: var(--ls-caps); text-decoration: none !important; border-radius: var(--r-md); }
+.nav__link { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 14px; border: 0; background: none; cursor: pointer; color: inherit !important; font: var(--fw-regular) var(--fs-nav)/1 var(--font-body); text-transform: uppercase; letter-spacing: var(--ls-caps); text-decoration: none !important; border-radius: var(--r-md); }
 .nav__link svg { width: 16px; height: 16px; opacity: .7; transition: transform var(--t-med) var(--ease); }
 .nav__link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--t-med) var(--ease); }
 .nav__link:hover::after, .nav__link[aria-current="page"]::after, .has-dd.is-open > .nav__link::after { transform: scaleX(1); }
@@ -94,7 +94,7 @@
 .fcard__brand .logo { color: var(--ink-900) !important; }
 .fcard__brand p { margin: 20px 0 0; max-width: 42ch; font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--color-text-muted); }
 .fcard__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.fcard h6 { font: var(--fw-medium) var(--fs-xs)/1.2 var(--font-body); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 16px; }
+.fcard h6 { font: var(--fw-bold) var(--fs-sm)/1.2 var(--font-body); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-heading); margin: 0 0 16px; }
 .fcard ul { list-style: none; margin: 0; padding: 0; font-size: var(--fs-sm); line-height: var(--lh-body); }
 .fcard li { margin: 0; color: var(--color-text-muted); overflow-wrap: anywhere; }
 .fcard li + li { margin-top: 10px; }
@@ -116,6 +116,8 @@
   .fcard__cols { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .fcard__cols > div:last-child { grid-column: 1 / -1; }
   .fcard__bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .fcard ul:not(.fcard__contact) li + li { margin-top: 0; }
+  .fcard ul:not(.fcard__contact) a, .fcard__legal a { display: flex; align-items: center; min-height: 44px; }
   .socials--plain a { width: 44px; height: 44px; }
 }
 
@@ -126,6 +128,6 @@
 .wa:active { transform: scale(.96); }
 .wa.pulse::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1FA855; animation: pulse 1.6s var(--ease) 1; z-index: -1; }
 @keyframes pulse { to { transform: scale(1.7); opacity: 0; } }
-.wa__tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(8px, -50%); white-space: nowrap; background: var(--ink-900); color: var(--white); font: var(--fw-medium) var(--fs-sm)/1 var(--font-body); padding: 10px 12px; border-radius: var(--r-md); opacity: 0; pointer-events: none; transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
+.wa__tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(8px, -50%); white-space: nowrap; background: var(--ink-900); color: var(--white); font: var(--fw-regular) var(--fs-sm)/1 var(--font-body); padding: 10px 12px; border-radius: var(--r-md); opacity: 0; pointer-events: none; transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
 .wa:hover .wa__tip, .wa:focus-visible .wa__tip { opacity: 1; transform: translate(0, -50%); }
 @media (max-width: 639px) { .wa { width: 52px; height: 52px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } }

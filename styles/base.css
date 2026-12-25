@@ -17,7 +17,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--gold-400); color: var(--ink-900); }
 
 /* ---------- Headings ---------- */
-h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--color-heading); font-family: var(--font-display); font-weight: var(--fw-medium); text-wrap: balance; }
+h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--color-heading); font-family: var(--font-display); font-weight: var(--fw-medium); text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-display); }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-display); }
 h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-heading); }
@@ -35,9 +35,9 @@ h6 { font-size: var(--fs-h6); line-height: var(--lh-h5); }
 .t-body { font-size: var(--fs-body); line-height: var(--lh-body); }
 .t-sm { font-size: var(--fs-sm); line-height: var(--lh-sm); }
 .t-meta, .eyebrow, .date, .tag {
-  font: var(--fw-medium) var(--fs-xs)/1.2 var(--font-body);
-  letter-spacing: var(--ls-caps); text-transform: uppercase;
+  font: var(--fw-regular) var(--fs-sm)/1.2 var(--font-body);
 }
+.eyebrow { font-weight: var(--fw-bold); letter-spacing: var(--ls-caps); text-transform: uppercase; }
 
 /* ---------- Text ---------- */
 .eyebrow { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--color-secondary); margin: 0 0 var(--s-4); }
@@ -47,8 +47,9 @@ p:last-child { margin-bottom: 0; }
 p.lead, .lead { font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: 56ch; color: var(--color-text); }
 .big-text { font: var(--fw-medium) var(--fs-h2)/var(--lh-h2) var(--font-display); }
 /* links change colour on hover; no underline (client feedback, Dec 2026) */
-a { color: var(--color-link); font-weight: var(--fw-medium); text-decoration: none; transition: color var(--t-fast) var(--ease); }
+a { color: var(--color-link); font-weight: inherit; text-decoration: none; transition: color var(--t-fast) var(--ease); }
 a:hover { color: var(--color-link-hover); }
+p a:not(.btn, .link-arrow), dd a { font-weight: var(--fw-bold); }
 strong, b { font-weight: var(--fw-medium); color: var(--color-heading); }
 em, i { font-style: italic; }
 blockquote { margin: 0; font: var(--fw-regular) var(--fs-quote)/1.3 var(--font-display); letter-spacing: var(--ls-heading); color: var(--color-heading); }

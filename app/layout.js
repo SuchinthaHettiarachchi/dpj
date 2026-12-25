@@ -10,8 +10,8 @@ import "@/styles/theme.css";
 import "@/styles/next.css";
 import "@/styles/motion.css";
 
-// italic is loaded too, so the signature and <em> render true italics
-const montserrat = Montserrat({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-montserrat", display: "swap" });
+// one family, two weights (400 and 700), no italics
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
 
 const description = "Sri Lankan engineering group since 1960: piling, building construction, crane hire and pre-engineered steel buildings for local and international clients.";
 export const metadata = {

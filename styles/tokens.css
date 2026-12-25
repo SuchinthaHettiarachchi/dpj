@@ -53,11 +53,11 @@
   --color-border:        var(--stone-200);
   --color-border-strong: var(--stone-300);
 
-  --color-text:          var(--ink-900);
+  --color-text:          var(--grey-800);
   --color-heading:       var(--ink-900);
-  --color-text-muted:    var(--grey-600);
+  --color-text-muted:    var(--color-text);
   --color-text-inverse:  var(--white);
-  --color-text-inverse-muted: rgba(255, 255, 255, .7);
+  --color-text-inverse-muted: rgba(255, 255, 255, .85);
 
   --color-primary:       var(--blue-600);
   --color-primary-hover: var(--blue-700);
@@ -69,7 +69,7 @@
 
   --color-link:          var(--blue-600);
   --color-link-hover:    var(--blue-700);
-  --color-secondary:     var(--blue-600);
+  --color-secondary:     var(--color-heading);
   --color-tertiary:      var(--gold-700);
 
   --color-success: var(--green-600);
@@ -85,50 +85,40 @@
   --focus-ring: 0 0 0 3px var(--white), 0 0 0 5px var(--blue-600);
 
   /* ---------- Typography ----------
-     One family (Montserrat), two weights, fluid sizes from 390px to 1440px.
-     Sizes are rem so they follow the user's browser font setting. */
+     One family, two weights, five sizes. Title and heading shrink on phones;
+     the three reading sizes stay the same on every screen. */
   --font-sans:    var(--font-montserrat), "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-body:    var(--font-sans);
 
-  /* weights */
+  /* the two weights */
   --fw-regular: 400;
-  --fw-medium:  500;
+  --fw-bold:    700;
+  --fw-medium:  var(--fw-bold); /* old name, still used in the components */
 
-  /* scale                                                  390px -> 1440px */
-  --fs-display: clamp(2.75rem, 1.543rem + 4.952vw, 6rem);     /* 44 -> 96 */
-  --fs-h1:      clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem);    /* 40 -> 72 */
-  --fs-h2:      clamp(2rem, 1.443rem + 2.286vw, 3.5rem);      /* 32 -> 56 */
-  --fs-h3:      clamp(1.5rem, 1.221rem + 1.143vw, 2.25rem);   /* 24 -> 36 */
-  --fs-h4:      clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);   /* 20 -> 24 */
-  --fs-h5:      clamp(1.125rem, 1.079rem + 0.190vw, 1.25rem); /* 18 -> 20 */
-  --fs-h6:      1rem;                                         /* 16 */
-  --fs-lead:    clamp(1.125rem, 1.032rem + 0.381vw, 1.375rem);/* 18 -> 22 */
-  --fs-body:    1rem;      /* 16 */
-  --fs-sm:      0.875rem;  /* 14 */
-  --fs-xs:      0.75rem;   /* 12, uppercase labels only */
-  --fs-stat:    clamp(2.5rem, 1.943rem + 2.286vw, 4rem);      /* 40 -> 64 */
-  --fs-stat-sm: clamp(2rem, 1.629rem + 1.524vw, 3rem);        /* 32 -> 48 */
-  --fs-quote:   clamp(1.375rem, 1.143rem + 0.952vw, 2rem);    /* 22 -> 32 */
+  /* the five sizes                                          phone -> desktop */
+  --fs-title:   clamp(1.875rem, 1.643rem + 0.952vw, 2.5rem);  /* 30 -> 40 */
+  --fs-heading: clamp(1.5rem, 1.407rem + 0.381vw, 1.75rem);   /* 24 -> 28 */
+  --fs-sub:     1.125rem;  /* 18: card titles, intro text */
+  --fs-body:    1rem;      /* 16: paragraphs, buttons, inputs */
+  --fs-sm:      0.875rem;  /* 14: labels, menu, footer, captions */
 
-  /* line heights */
-  --lh-display: 1;    --lh-h1: 1.05;  --lh-h2: 1.1;   --lh-h3: 1.15;
-  --lh-h4: 1.25;      --lh-h5: 1.3;   --lh-lead: 1.45;
-  --lh-body: 1.6;     --lh-reading: 1.7; --lh-sm: 1.5; --lh-ui: 1;
+  /* old names, all mapped to the five sizes */
+  --fs-display: var(--fs-title);  --fs-h1: var(--fs-title);
+  --fs-stat:    var(--fs-title);  --fs-stat-sm: var(--fs-title);
+  --fs-h2: var(--fs-heading);     --fs-h3: var(--fs-heading);  --fs-quote: var(--fs-heading);
+  --fs-h4: var(--fs-sub);         --fs-h5: var(--fs-sub);      --fs-lead: var(--fs-sub);
+  --fs-h6: var(--fs-body);        --fs-button: var(--fs-body); --fs-input: var(--fs-body);
+  --fs-xs: var(--fs-sm);          --fs-nav: var(--fs-sm);
 
-  /* letter spacing (set all four to 0 for a strict "no tracking" look) */
-  --ls-display: -0.02em;
-  --ls-heading: -0.01em;
-  --ls-caps:     0.06em;
-  --ls-ui:       0.01em;
+  /* line heights: headings, text, buttons */
+  --lh-heading: 1.25;  --lh-body: 1.6;  --lh-ui: 1;
+  --lh-display: var(--lh-heading); --lh-h1: var(--lh-heading); --lh-h2: var(--lh-heading);
+  --lh-h3: var(--lh-heading);      --lh-h4: var(--lh-heading); --lh-h5: var(--lh-heading);
+  --lh-lead: var(--lh-body); --lh-reading: var(--lh-body); --lh-sm: var(--lh-body);
 
-  /* role aliases: keep the old names working */
-  --fs-p: var(--fs-body);      --fs-small: var(--fs-sm);
-  --fs-big: var(--fs-h2);      --fs-eyebrow: var(--fs-xs);
-  --fs-date: var(--fs-xs);     --fs-label: var(--fs-sm);
-  --fs-button: var(--fs-body); --fs-nav: 0.8125rem; /* 13, uppercase */
-  --fs-input: 1rem;            --fs-table: var(--fs-body);
-  --fs-footer: var(--fs-sm);
+  /* letter spacing: only the small capitals are spaced */
+  --ls-display: 0;  --ls-heading: 0;  --ls-ui: 0;  --ls-caps: 0.04em;
 
   /* ---------- Spacing scale (only these) ---------- */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
