@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import LeaderChips from "@/components/LeaderGroups";
 import { DirCard, Icon, PageHero } from "@/components/ui";
 
-export const metadata = { title: { absolute: "Board of Directors & Leadership | DPJ Group Sri Lanka" }, description: "Meet the directors and managers who lead DPJ Group and its piling, construction, transport and steel companies in Colombo, Sri Lanka." };
+export const metadata = { title: { absolute: "Leadership | DPJ Group Sri Lanka" }, description: "Meet the directors and managers who lead DPJ Group and its piling, construction, transport and steel companies in Colombo, Sri Lanka." };
 
 const groups = [["general", "Group board", "DPJ Group", "users"], ...DPJ.subsidiaries.map(s => [s.slug, `${s.short} leadership`, s.name, s.icon])];
 const id = k => (k === "general" ? "general-leadership" : `${k}-leadership`);
@@ -13,7 +13,7 @@ export default function Board() {
   return (
     <>
       <main>
-        <PageHero crumbs={[["About Us"], ["Board of Directors"]]} title="Board of Directors" lead="The directors and managers of DPJ Group and its four companies." bg="construction site" />
+        <PageHero crumbs={[["About Us"], ["Leadership"]]} title="Leadership" lead="The directors and managers of DPJ Group and its four companies." bg="construction site" />
         <nav className="anchor-nav" aria-label="Leadership sections"><div className="container"><LeaderChips groups={groups} /></div></nav>
         <section className="section"><div className="container">
           {groups.map(([k, l, sub, ic]) => (

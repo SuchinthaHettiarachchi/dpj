@@ -14,7 +14,7 @@ const NAV = [
   { key: "about", label: "About Us", items: [
     ["/our-story", "Our Story & Legacy"],
     ["/chairmans-message", "Chairman's Message"],
-    ["/board-of-directors", "Board of Directors"],
+    ["/board-of-directors", "Leadership"],
     ["/vision-mission-values", "Vision & Mission, Values"]] }
 ];
 

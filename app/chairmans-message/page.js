@@ -43,7 +43,7 @@ export default function ChairmansMessage() {
             <div className="signature" data-reveal="">Chairman&apos;s signature</div>
             <p style={{ marginTop: 8 }} data-reveal=""><strong>D. Upali Jayasinghe</strong><br /><small>Chairman and Managing Director, DPJ Group of Companies</small></p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 48 }} data-reveal="">
-              <Link className="btn btn--dark" href="/board-of-directors">Meet the board <Icon name="arrow" /></Link>
+              <Link className="btn btn--dark" href="/board-of-directors">Meet the leadership <Icon name="arrow" /></Link>
               <Link className="btn btn--outline" href="/our-story">Read our story</Link>
             </div>
           </article>

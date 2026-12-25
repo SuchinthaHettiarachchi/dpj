@@ -9,7 +9,7 @@ export default async function Contact({ searchParams }) {
   const q = await searchParams;
   const C = DPJ.contact;
   const quick = [[`https://wa.me/${C.whatsapp}`, "whatsapp", "Chat with us on WhatsApp", true], [`mailto:${C.emails.general}`, "mail", "Send us an email"], [`tel:${C.phone.replace(/\s/g, "")}`, "phone", `Call ${C.phone}`]];
-  const emails = [["Investments", "investments"], ["Partnerships", "partnerships"], ["Careers", "careers"], ["General", "general"]];
+  const emails = [["Piling", "piling"], ["Construction", "construction"], ["General", "general"]];
   return (
     <>
       <main>
@@ -42,7 +42,7 @@ export default async function Contact({ searchParams }) {
               <div><dt><span className="mi"><Icon name="clock" /></span>Office hours</dt><dd>Monday to Friday<br />8:30 AM to 5:00 PM</dd></div>
             </dl></div>
             <div><h3 className="cdir__title">Email</h3><dl className="cdir">
-              {emails.map(([l, k]) => <div key={k}><dt><span className="mi"><Icon name="mail" /></span>{l}</dt><dd><a href={`mailto:${C.emails[k]}`}>{C.emails[k]}</a></dd></div>)}
+              {emails.map(([l, k]) => <div key={k}><dt><span className="mi"><Icon name="mail" /></span>{l}</dt><dd>{[C.emails[k]].flat().map(e => <div key={e}><a href={`mailto:${e}`}>{e}</a></div>)}</dd></div>)}
             </dl></div>
           </div>
         </div></section>

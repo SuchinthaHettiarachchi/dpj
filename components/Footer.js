@@ -1,6 +1,7 @@
 /* Footer: call-to-action card + full-width footer card with map (client reference, 26 Nov).
    cta={false} hides the call to action; otherwise pass { title, text, primary: [label, href], secondary }. */
 import DPJ from "@/lib/data";
+import { POLICIES } from "@/lib/policies";
 import { A, Icon, Logo, tel } from "./ui";
 
 const CTA_DEFAULT = { title: "Ready to start your project?", text: "Tell us what you are planning and the right DPJ company will get back to you.", primary: ["Contact us", "/contact"] };
@@ -31,6 +32,7 @@ export default function Footer({ cta = {} }) {
                 <li><A href="/our-story">About Us</A></li><li><A href="/projects">Projects</A></li><li><A href="/blog">Insights</A></li><li><A href="/careers">Careers</A></li><li><A href="/contact">Contact</A></li>
               </ul></div>
               <div><h6>Subsidiaries</h6><ul>{DPJ.subsidiaries.map(s => <li key={s.slug}><A href={`/${s.slug}`}>{s.short}</A></li>)}</ul></div>
+              <div><h6>Policies</h6><ul>{POLICIES.map(p => <li key={p.slug}><A href={`/policies/${p.slug}`}>{p.title}</A></li>)}</ul></div>
               <div><h6>Head office</h6><ul className="fcard__contact">
                 <li><span className="mi"><Icon name="pin" /></span><span>{c.address}</span></li>
                 <li><span className="mi"><Icon name="phone" /></span><span>{tel(c.phone)}<br />{tel(c.phone2)}</span></li>
